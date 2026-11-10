@@ -1,0 +1,24 @@
+# Bitácora — Portfolio SoriDev
+
+Registro de sesiones. Entrada máxima: diez líneas. Se conservan detalladas las últimas diez; las anteriores se resumen en "Historial resumido".
+
+## [2026-11-10] — Unidad 007: Organización funcional de `src/components/`
+* **Objetivo:** agrupar los 26 componentes de `src/components/` según su función sin alterar UI ni contratos.
+* **Decisiones:**
+  * Estructura en cuatro carpetas: `layout/`, `profile/`, `projects/` y `ui/`.
+  * Importaciones directas (`@/components/<grupo>/<Componente>`) sin archivos barril `index.ts` para preservar fronteras Server/Client en App Router.
+  * Actualización de referencias en `src/app/`, `src/components/` y `README.md`.
+* **Pendiente:**
+  - [ ] Ejecutar en local `npx tsc --noEmit`, `npm run lint` y `npm run build`.
+
+## [2026-11-10] — Inicialización, rediseño a ancho completo y perfil profesional
+* **Objetivo:** inicializar Dev Codex en el portfolio, ampliar la UI a pantalla completa y orientar la portada a perfil personal + energía.
+* **Decisiones clave:**
+  * Unidades `001`–`002`: reglas Next.js 16 / Tailwind 4 y layout fluido (`PageContainer` hasta `1800px`, foco/accesibilidad, SVG monocromos).
+  * Unidades `003`–`005`: «Sobre mí» centrado en Esteban Calo (`I.E.S. Chan do Monte`, prácticas en `SIGA98`), secciones **Experiencia** (`SIGA98`, `Norvento`, `Necalva`, `Inelsa` internacional) y **Formación**, LinkedIn e iconos (`NestJS`, `Prisma`, `PostgreSQL`, `Capacitor`).
+  * Unidad `006`: `SunOps` (privado, `En desarrollo`) como proyecto destacado en `HomeHero`; catálogo completo movido de `/` a `/proyectos` en tarjetas simétricas a ancho completo.
+* **Verificación:** `npx tsc --noEmit` (código `0`).
+* **Pendiente:**
+  - [ ] Ejecutar en local `npm install --save-dev eslint-config-next@^16.4.6`, `npm run lint` y `npm run build`.
+
+## Historial resumido

@@ -1,0 +1,17 @@
+/** Configuración global del sitio (metadatos, autor y enlaces de contacto). */
+export const siteConfig = {
+  brand: "SoriDev",
+  name: "SoriDev",
+  title: "SoriDev — Software, Energía y Sistemas Conectados",
+  description:
+    "Desarrollo de software orientado a energía, sistemas conectados y gestión técnica: aplicaciones multiplataforma, APIs, telemetría e integración entre el entorno físico y digital.",
+  domain: "soridev.com",
+  contactEmail: "contacto@soridev.com",
+  logo: "/dibujo_soridev.svg",
+  icon: "/favicon.ico",
+  links: {
+    github: "https://github.com/SoriDevp",
+    linkedin: "https://www.linkedin.com/in/estebancalo",
+    email: "mailto:contacto@soridev.com?subject=Contacto%20desde%20soridev.com",
+  },
+} as const;
