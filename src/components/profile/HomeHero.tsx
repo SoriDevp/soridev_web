@@ -15,11 +15,11 @@ export function HomeHero() {
   return (
     <section className="w-full border-b border-portfolio-line/60">
       <PageContainer className="py-10 sm:py-14 lg:py-16">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="min-w-0 lg:col-span-7 xl:col-span-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-portfolio-line bg-portfolio-panel/75 px-3.5 py-1.5 text-xs font-medium text-portfolio-muted">
-              <span className="h-2 w-2 rounded-full bg-portfolio-green" aria-hidden="true" />
-              <span>{aboutName} · {siteConfig.brand}</span>
+            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-portfolio-line bg-portfolio-panel/75 px-3.5 py-1.5 text-xs font-medium text-portfolio-muted">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-portfolio-green" aria-hidden="true" />
+              <span className="truncate">{aboutName} · {siteConfig.brand}</span>
             </div>
 
             <h1 className="mt-5 text-[clamp(2rem,1.35rem+2.2vw,3.35rem)] font-semibold leading-[1.1] tracking-tight text-portfolio-text">
@@ -90,11 +90,11 @@ export function HomeHero() {
                 </p>
 
                 {previewSpecs.length > 0 ? (
-                  <dl className="mt-5 grid grid-cols-2 gap-2.5">
+                  <dl className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     {previewSpecs.map((spec) => (
                       <div
                         key={spec.label}
-                        className="rounded-xl border border-portfolio-line/80 bg-portfolio-panel-soft/80 px-3 py-2.5"
+                        className="min-w-0 rounded-xl border border-portfolio-line/80 bg-portfolio-panel-soft/80 px-3 py-2.5"
                       >
                         <dt className="truncate text-[11px] text-portfolio-muted">{spec.label}</dt>
                         <dd className="mt-0.5 truncate font-mono text-sm font-semibold text-portfolio-text">

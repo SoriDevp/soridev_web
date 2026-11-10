@@ -13,7 +13,7 @@ export function DetailList({ title, items, headingLevel = "h3" }: DetailListProp
   const HeadingTag = headingLevel;
 
   return (
-    <div>
+    <div className="min-w-0">
       <HeadingTag className="mb-3 text-sm font-semibold uppercase tracking-wide text-portfolio-text">
         {title}
       </HeadingTag>
@@ -21,9 +21,9 @@ export function DetailList({ title, items, headingLevel = "h3" }: DetailListProp
         {items.map((item) => (
           <li
             key={item}
-            className="flex gap-2 text-sm leading-relaxed text-portfolio-muted before:mt-2 before:h-1 before:w-1 before:shrink-0 before:rounded-full before:bg-portfolio-accent before:content-['']"
+            className="flex min-w-0 gap-2 text-sm leading-relaxed text-portfolio-muted before:mt-2 before:h-1 before:w-1 before:shrink-0 before:rounded-full before:bg-portfolio-accent before:content-['']"
           >
-            <span>{item}</span>
+            <span className="min-w-0 break-words">{item}</span>
           </li>
         ))}
       </ul>

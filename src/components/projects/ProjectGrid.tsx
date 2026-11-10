@@ -64,7 +64,7 @@ export function ProjectGrid({
         {enableFilters ? (
           <ProjectCatalogFilter projects={projects} categories={categories} />
         ) : (
-          <div className="grid gap-6">
+          <div className="grid grid-cols-1 gap-6">
             {projects.map((project) => (
               <ProjectCard
                 key={project.id}

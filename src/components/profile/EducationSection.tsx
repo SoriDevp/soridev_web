@@ -26,8 +26,8 @@ export function EducationSection({ headingLevel = "h2" }: EducationSectionProps)
           </p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="rounded-2xl border border-portfolio-line bg-portfolio-panel/70 p-6 sm:p-8 lg:col-span-8">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="min-w-0 rounded-2xl border border-portfolio-line bg-portfolio-panel/70 p-5 sm:p-8 lg:col-span-8">
             <div className="flex items-center justify-between gap-3 border-b border-portfolio-line/80 pb-4">
               <SubHeading className="text-base font-semibold uppercase tracking-wide text-portfolio-text sm:text-lg">
                 Formación reglada
@@ -73,7 +73,7 @@ export function EducationSection({ headingLevel = "h2" }: EducationSectionProps)
             </ol>
           </div>
 
-          <aside className="flex flex-col justify-between rounded-2xl border border-portfolio-line bg-portfolio-panel/70 p-6 sm:p-8 lg:col-span-4">
+          <aside className="flex min-w-0 flex-col justify-between rounded-2xl border border-portfolio-line bg-portfolio-panel/70 p-5 sm:p-8 lg:col-span-4">
             <div>
               <div className="flex items-center justify-between gap-3 border-b border-portfolio-line/80 pb-4">
                 <SubHeading className="text-base font-semibold uppercase tracking-wide text-portfolio-text sm:text-lg">

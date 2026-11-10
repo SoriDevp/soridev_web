@@ -2,6 +2,14 @@
 
 Registro de sesiones. Entrada máxima: diez líneas. Se conservan detalladas las últimas diez; las anteriores se resumen en "Historial resumido".
 
+## [2026-11-10] — Cierre de Unidad 010: Menú móvil en cabecera y adaptación responsive de subcomponentes
+* **Objetivo:** eliminar el desbordamiento horizontal en móvil en `SiteHeader` y en la sección/tarjetas de subcomponentes de proyecto.
+* **Decisiones:**
+  * Cabecera con `<nav>` único, botón de menú `popover="auto"` (con fallback sin `popover` nativo) y `ResizeObserver` (`scrollWidth <= clientWidth`) para activar `.is-wide`.
+  * Índice de subcomponentes reordenado a rejilla adaptable (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:flex`) en lugar de tira horizontal sin `min-w-0`.
+  * Reordenación móvil en `ProjectComponentCard` (cabecera apilable, descripción -> etiquetas -> CTA, `grid-cols-1` + `min-w-0` + `break-words` en tablas, listas y rejillas) y ajuste de subtítulo en `sunops.ts`.
+* **Verificación:** unidad cerrada por el Tech Lead; pendiente confirmación en local de `tsc`, `lint`, `build` y commit en rama `fix/responsive-movil`.
+
 ## [2026-11-10] — Cierre de sesión: Unidad 009, ajustes de UX en `/contacto` y limpieza de Git
 * **Objetivo:** cerrar el ciclo de contacto en Apache/Hostinger, corregir el export RSC en Windows y limpiar `.next/` del repositorio.
 * **Decisiones:**

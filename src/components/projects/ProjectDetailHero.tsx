@@ -16,8 +16,8 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
       <PageContainer>
         <BackToProjectsLink />
 
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex min-w-0 items-center gap-4 sm:gap-5">
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex w-full min-w-0 items-center gap-4 sm:w-auto sm:flex-1 sm:gap-5">
             <div className="shrink-0 rounded-2xl border border-portfolio-line bg-portfolio-panel/80 p-1.5">
               <Image
                 src={project.logo}
@@ -28,42 +28,48 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
                 priority
               />
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               {project.category ? (
                 <p className="font-mono text-xs uppercase tracking-[0.16em] text-portfolio-muted">
                   {project.category} · {project.year}
                 </p>
               ) : null}
-              <h1 className="mt-1 text-[clamp(1.85rem,1.35rem+1.8vw,3rem)] font-semibold tracking-tight text-portfolio-text">
+              <h1 className="mt-1 break-words text-[clamp(1.85rem,1.35rem+1.8vw,3rem)] font-semibold tracking-tight text-portfolio-text">
                 {project.title}
               </h1>
-              <p className="mt-1 text-base text-portfolio-accent sm:text-lg">{project.subtitle}</p>
+              <p className="mt-1 break-words text-base text-portfolio-accent sm:text-lg">
+                {project.subtitle}
+              </p>
             </div>
           </div>
 
-          <StatusBadge status={project.status} />
+          <div className="shrink-0">
+            <StatusBadge status={project.status} />
+          </div>
         </div>
 
         <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0 space-y-5">
-            <p className="max-w-[74ch] text-base leading-relaxed text-portfolio-muted">
+            <p className="max-w-[74ch] break-words text-base leading-relaxed text-portfolio-muted">
               {project.description}
             </p>
             <TagList tags={project.tags} />
           </div>
 
           {project.links.length > 0 ? (
-            <div className="flex shrink-0 flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3 lg:shrink-0">
               {project.links.map((link) => (
                 <a
                   key={link.url}
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-portfolio-line bg-portfolio-panel/75 px-4 py-2 text-sm font-medium text-portfolio-text transition-colors hover:border-portfolio-accent hover:text-portfolio-accent"
+                  className="inline-flex min-h-10 max-w-full items-center gap-2 rounded-full border border-portfolio-line bg-portfolio-panel/75 px-4 py-2 text-sm font-medium text-portfolio-text transition-colors hover:border-portfolio-accent hover:text-portfolio-accent"
                 >
-                  <span>{link.label}</span>
-                  <span aria-hidden="true">↗</span>
+                  <span className="truncate">{link.label}</span>
+                  <span aria-hidden="true" className="shrink-0">
+                    ↗
+                  </span>
                 </a>
               ))}
             </div>

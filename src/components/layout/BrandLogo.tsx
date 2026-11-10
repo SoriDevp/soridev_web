@@ -15,14 +15,14 @@ export function BrandLogo({ linked = true }: BrandLogoProps) {
       alt={`Logo ${siteConfig.brand}`}
       width={196}
       height={38}
-      className="h-8 w-auto sm:h-10"
+      className="h-7 w-auto max-w-full sm:h-10"
       decoding="async"
       fetchPriority="high"
     />
   );
 
   const content = (
-    <div className="flex items-center gap-3 sm:gap-5">{logo}</div>
+    <div className="flex min-w-0 items-center gap-3 sm:gap-5">{logo}</div>
   );
 
   if (!linked) {
@@ -32,7 +32,7 @@ export function BrandLogo({ linked = true }: BrandLogoProps) {
   return (
     <Link
       href="/"
-      className="shrink-0 transition-opacity hover:opacity-90"
+      className="min-w-0 shrink-0 transition-opacity hover:opacity-90"
       aria-label={siteConfig.brand}
     >
       {content}

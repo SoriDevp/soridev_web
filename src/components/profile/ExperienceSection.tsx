@@ -26,11 +26,11 @@ export function ExperienceSection({ headingLevel = "h2" }: ExperienceSectionProp
           </p>
         </div>
 
-        <ol className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {aboutExperience.map((item) => (
             <li
               key={`${item.role}-${item.company}`}
-              className="flex h-full flex-col rounded-2xl border border-portfolio-line bg-portfolio-panel/70 p-6"
+              className="flex h-full min-w-0 flex-col rounded-2xl border border-portfolio-line bg-portfolio-panel/70 p-5 sm:p-6"
             >
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-portfolio-line/80 pb-4">
                 <div className="min-w-0">

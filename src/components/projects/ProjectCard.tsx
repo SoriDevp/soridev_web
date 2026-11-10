@@ -34,11 +34,11 @@ export function ProjectCard({ project, variant = "featured", headingLevel = "h3"
     return (
       <Link
         href={projectRoute(project.id)}
-        className="group grid overflow-hidden rounded-2xl border border-portfolio-line bg-portfolio-panel/80 shadow-lg shadow-black/20 backdrop-blur-sm transition-colors hover:border-portfolio-accent/60 lg:grid-cols-[1.25fr_0.75fr]"
+        className="group grid min-w-0 grid-cols-1 overflow-hidden rounded-2xl border border-portfolio-line bg-portfolio-panel/80 shadow-lg shadow-black/20 backdrop-blur-sm transition-colors hover:border-portfolio-accent/60 lg:grid-cols-[1.25fr_0.75fr]"
       >
-        <div className="flex min-w-0 flex-col p-6 sm:p-8">
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex min-w-0 items-center gap-4">
+        <div className="flex min-w-0 flex-col p-5 sm:p-8">
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+            <div className="flex w-full min-w-0 items-center gap-4 sm:w-auto sm:flex-1">
               <div className="shrink-0 rounded-xl border border-portfolio-line bg-portfolio-bg/80 p-1.5">
                 <Image
                   src={project.logo}
@@ -48,22 +48,24 @@ export function ProjectCard({ project, variant = "featured", headingLevel = "h3"
                   className="rounded-lg"
                 />
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 {project.category ? (
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-portfolio-muted">
                     {project.category}
                   </p>
                 ) : null}
-                <HeadingTag className="mt-0.5 text-xl font-semibold text-portfolio-text sm:text-2xl">
+                <HeadingTag className="mt-0.5 break-words text-xl font-semibold text-portfolio-text sm:text-2xl">
                   {project.title}
                 </HeadingTag>
-                <p className="mt-0.5 text-sm text-portfolio-accent">{project.subtitle}</p>
+                <p className="mt-0.5 break-words text-sm text-portfolio-accent">{project.subtitle}</p>
               </div>
             </div>
-            <StatusBadge status={project.status} />
+            <div className="shrink-0">
+              <StatusBadge status={project.status} />
+            </div>
           </div>
 
-          <p className="mt-5 max-w-[72ch] flex-1 text-sm leading-relaxed text-portfolio-muted sm:text-base">
+          <p className="mt-5 max-w-[72ch] flex-1 break-words text-sm leading-relaxed text-portfolio-muted sm:text-base">
             {project.description}
           </p>
 
@@ -71,7 +73,7 @@ export function ProjectCard({ project, variant = "featured", headingLevel = "h3"
             <TagList tags={project.tags} />
           </div>
 
-          <div className="mt-6 flex items-center justify-between border-t border-portfolio-line/80 pt-4">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-portfolio-line/80 pt-4">
             <span className="text-xs text-portfolio-muted">{metaSummary}</span>
             <span className="inline-flex items-center gap-2 text-sm font-medium text-portfolio-accent transition-colors group-hover:text-portfolio-text">
               Explorar arquitectura
@@ -83,17 +85,17 @@ export function ProjectCard({ project, variant = "featured", headingLevel = "h3"
         </div>
 
         {hasAsideData ? (
-          <div className="flex flex-col justify-between gap-6 border-t border-portfolio-line/80 bg-portfolio-panel-soft/50 p-6 sm:p-8 lg:border-l lg:border-t-0">
+          <div className="flex min-w-0 flex-col justify-between gap-6 border-t border-portfolio-line/80 bg-portfolio-panel-soft/50 p-5 sm:p-8 lg:border-l lg:border-t-0">
             {previewLimits.length > 0 ? (
               <div>
                 <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-portfolio-muted">
                   Resumen técnico
                 </p>
-                <dl className="mt-3 grid grid-cols-2 gap-2.5">
+                <dl className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {previewLimits.map((spec) => (
                     <div
                       key={spec.label}
-                      className="rounded-xl border border-portfolio-line/80 bg-portfolio-panel/70 px-3 py-2.5"
+                      className="min-w-0 rounded-xl border border-portfolio-line/80 bg-portfolio-panel/70 px-3 py-2.5"
                     >
                       <dt className="truncate text-[11px] text-portfolio-muted">{spec.label}</dt>
                       <dd className="mt-0.5 truncate font-mono text-sm font-semibold text-portfolio-text">

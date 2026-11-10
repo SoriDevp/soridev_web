@@ -32,12 +32,12 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
             <div className="min-w-0 lg:col-span-7">
               <ContactForm />
             </div>
 
-            <aside className="space-y-6 lg:col-span-5">
+            <aside className="min-w-0 space-y-6 lg:col-span-5">
               <div className="rounded-2xl border border-portfolio-line bg-portfolio-panel/70 p-6 sm:p-7">
                 <p className="font-mono text-xs uppercase tracking-[0.16em] text-portfolio-accent">
                   Canales directos

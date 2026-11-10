@@ -7,7 +7,7 @@ interface ProjectComponentsSectionProps {
   readonly project: PortfolioProject;
 }
 
-/** Lista de subcomponentes con índice sticky en escritorio cuando hay 2+ piezas. */
+/** Lista de subcomponentes con índice responsive en móvil y sticky en escritorio cuando hay 2+ piezas. */
 export function ProjectComponentsSection({ project }: ProjectComponentsSectionProps) {
   if (project.components.length === 0) {
     return null;
@@ -31,12 +31,12 @@ export function ProjectComponentsSection({ project }: ProjectComponentsSectionPr
         <div
           className={
             showSidebarIndex
-              ? "grid gap-8 xl:grid-cols-[270px_minmax(0,1fr)] xl:items-start xl:gap-10"
-              : "grid gap-8"
+              ? "grid grid-cols-1 gap-6 sm:gap-8 xl:grid-cols-[270px_minmax(0,1fr)] xl:items-start xl:gap-10"
+              : "grid grid-cols-1 gap-6 sm:gap-8"
           }
         >
           {showSidebarIndex ? (
-            <aside className="xl:sticky xl:top-24">
+            <aside className="min-w-0 xl:sticky xl:top-24">
               <nav
                 aria-label="Índice de subcomponentes"
                 className="rounded-2xl border border-portfolio-line bg-portfolio-panel/70 p-4"
@@ -44,22 +44,22 @@ export function ProjectComponentsSection({ project }: ProjectComponentsSectionPr
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-portfolio-muted">
                   Arquitectura ({project.components.length})
                 </p>
-                <ol className="mt-3 flex gap-2 overflow-x-auto pb-1 xl:flex-col xl:gap-1.5 xl:overflow-visible xl:pb-0">
+                <ol className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:flex xl:flex-col xl:gap-1.5">
                   {project.components.map((component, index) => (
-                    <li key={component.id} className="shrink-0">
+                    <li key={component.id} className="min-w-0">
                       <a
                         href={`#${component.id}`}
-                        className="flex items-center justify-between gap-2.5 rounded-xl border border-transparent px-3 py-2 text-sm text-portfolio-muted transition-colors hover:border-portfolio-line hover:bg-portfolio-panel-soft hover:text-portfolio-text"
+                        className="flex min-w-0 items-center justify-between gap-2.5 rounded-xl border border-portfolio-line/60 bg-portfolio-panel-soft/50 px-3 py-2.5 text-sm text-portfolio-muted transition-colors hover:border-portfolio-line hover:bg-portfolio-panel-soft hover:text-portfolio-text xl:border-transparent xl:bg-transparent xl:py-2"
                       >
                         <span className="flex min-w-0 items-center gap-2.5">
-                          <span className="font-mono text-xs font-semibold text-portfolio-accent">
+                          <span className="shrink-0 font-mono text-xs font-semibold text-portfolio-accent">
                             {String(index + 1).padStart(2, "0")}
                           </span>
                           <span className="truncate font-medium text-portfolio-text">
                             {component.title}
                           </span>
                         </span>
-                        <span className="hidden xl:inline-flex">
+                        <span className="shrink-0">
                           <StatusBadge status={component.status} />
                         </span>
                       </a>
@@ -70,7 +70,7 @@ export function ProjectComponentsSection({ project }: ProjectComponentsSectionPr
             </aside>
           ) : null}
 
-          <div className="flex min-w-0 flex-col gap-8">
+          <div className="flex min-w-0 flex-col gap-6 sm:gap-8">
             {project.components.map((component, index) => (
               <ProjectComponentCard key={component.id} component={component} index={index} />
             ))}

@@ -6,7 +6,7 @@ import type { PortfolioProject } from "@/lib/projects/types";
 export const sunopsProject: PortfolioProject = {
   id: "sunops",
   title: "SunOps",
-  subtitle: "Operaciones, mantenimiento técnico y certificación fotovoltaica",
+  subtitle: "Operaciones y mantenimiento técnico fotovoltaico",
   description:
     "Plataforma multiplataforma para instaladores y empresas de mantenimiento solar (O&M). Digitaliza intervenciones preventivas y correctivas desde el trabajo en campo offline hasta la emisión de informes PDF certificados con verificación QR.",
   logo: "/projects/sunops/logo.webp",

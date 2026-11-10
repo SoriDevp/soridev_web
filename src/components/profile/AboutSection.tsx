@@ -44,8 +44,8 @@ export function AboutSection({ headingLevel = "h1", showHeadline = true }: About
           ) : null}
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="rounded-2xl border border-portfolio-line bg-portfolio-panel/70 p-6 sm:p-8 lg:col-span-7">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="min-w-0 rounded-2xl border border-portfolio-line bg-portfolio-panel/70 p-5 sm:p-8 lg:col-span-7">
             <p className="text-xl font-semibold text-portfolio-text sm:text-2xl">{aboutName}</p>
 
             <div className="mt-5 space-y-4">
@@ -89,7 +89,7 @@ export function AboutSection({ headingLevel = "h1", showHeadline = true }: About
             </div>
           </div>
 
-          <aside className="flex flex-col justify-between rounded-2xl border border-portfolio-line bg-portfolio-panel/70 p-6 sm:p-8 lg:col-span-5">
+          <aside className="flex min-w-0 flex-col justify-between rounded-2xl border border-portfolio-line bg-portfolio-panel/70 p-5 sm:p-8 lg:col-span-5">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.16em] text-portfolio-accent">
                 Capacidades técnicas
@@ -116,7 +116,7 @@ export function AboutSection({ headingLevel = "h1", showHeadline = true }: About
           <SubHeading className="text-lg font-semibold text-portfolio-text sm:text-xl">
             Mi filosofía de trabajo
           </SubHeading>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {aboutPhilosophy.map((pillar) => (
               <PhilosophyCard
                 key={pillar.title}

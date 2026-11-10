@@ -69,7 +69,7 @@ export function ProjectCatalogFilter({ projects, categories }: ProjectCatalogFil
         </div>
       ) : null}
 
-      <div className="grid gap-6">
+      <div className="grid grid-cols-1 gap-6">
         {filtered.map((project) => (
           <ProjectCard key={project.id} project={project} variant="featured" headingLevel="h2" />
         ))}

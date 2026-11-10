@@ -10,7 +10,7 @@ export function TechTag({ tag }: TechTagProps) {
   const iconPath = getTechIconPath(tag);
 
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-md border border-portfolio-line/80 bg-portfolio-panel-soft/90 px-2.5 py-1 text-xs text-portfolio-text/85">
+    <span className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-portfolio-line/80 bg-portfolio-panel-soft/90 px-2.5 py-1 text-xs text-portfolio-text/85">
       {iconPath ? (
         <Image
           src={iconPath}
@@ -21,7 +21,7 @@ export function TechTag({ tag }: TechTagProps) {
           aria-hidden="true"
         />
       ) : null}
-      <span>{tag}</span>
+      <span className="break-words">{tag}</span>
     </span>
   );
 }

@@ -13,11 +13,11 @@ export function MediaGallery({ screenshots, fallbackLogo, title }: MediaGalleryP
 
   if (hasScreenshots) {
     return (
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {screenshots.map((shot) => (
           <figure
             key={shot.src}
-            className="overflow-hidden rounded-xl border border-portfolio-line bg-portfolio-panel-soft"
+            className="min-w-0 overflow-hidden rounded-xl border border-portfolio-line bg-portfolio-panel-soft"
           >
             <Image
               src={shot.src}
