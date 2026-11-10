@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { aboutRoute, projectsRoute } from "@/lib/routes";
+import { aboutRoute, normalizeRoutePath, projectsRoute } from "@/lib/routes";
 
 interface NavItem {
   readonly href: string;
@@ -11,23 +11,19 @@ interface NavItem {
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
-   { href: aboutRoute, label: "Sobre mí" , matchPrefix: true },
-  { href: projectsRoute, label: "Proyectos" }
+  { href: aboutRoute, label: "Sobre mí", matchPrefix: true },
+  { href: projectsRoute, label: "Proyectos" },
 ];
-
-function normalizePath(path: string): string {
-  return path.replace(/\/+$/, "") || "/";
-}
 
 /** Enlaces internos con estado activo compatible con `trailingSlash: true`. */
 export function NavLinks() {
   const pathname = usePathname();
-  const current = normalizePath(pathname);
+  const current = normalizeRoutePath(pathname);
 
   return (
     <>
       {NAV_ITEMS.map((item) => {
-        const target = normalizePath(item.href);
+        const target = normalizeRoutePath(item.href);
         const isActive = item.matchPrefix
           ? current === target || current.startsWith(`${target}/`)
           : current === target;

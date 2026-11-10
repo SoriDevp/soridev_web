@@ -56,6 +56,23 @@ a {
   outline-offset: 3px;
 }
 
+.portfolio-field:focus-visible {
+  outline: 2px solid var(--color-portfolio-accent);
+  outline-offset: 2px;
+}
+
+.portfolio-field:user-invalid,
+.portfolio-field.user-invalid-fallback,
+.portfolio-field[aria-invalid="true"] {
+  border-color: #f87171;
+  background-color: rgba(248, 113, 113, 0.08);
+}
+
+.portfolio-field:user-valid,
+.portfolio-field.user-valid-fallback {
+  border-color: rgba(61, 214, 140, 0.55);
+}
+
 .skip-link:where(:not(:focus-within, :active)) {
   position: absolute;
   clip-path: inset(50%);

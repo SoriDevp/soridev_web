@@ -5,9 +5,14 @@
 
 # Dependencias y compilados
 node_modules/
+backend/vendor/
+.next/
+out/
 dist/
 build/
 target/
+storage/
+*.tsbuildinfo
 
 # Sistema y herramientas
 .idea/

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { aboutCtas } from "@/lib/about";
-import { aboutRoute, homeRoute, projectsRoute } from "@/lib/routes";
+import { aboutRoute, contactRoute, homeRoute, projectsRoute } from "@/lib/routes";
 import { siteConfig } from "@/lib/site";
 
 /** Pie de página de ancho completo con enlaces de navegación y contacto. */
@@ -32,6 +32,9 @@ export function SiteFooter() {
           </Link>
           <Link href={aboutRoute} className="transition-colors hover:text-portfolio-text">
             Sobre mí
+          </Link>
+          <Link href={contactRoute} className="transition-colors hover:text-portfolio-text">
+            Contacto
           </Link>
           <a
             href={aboutCtas.cv.href}

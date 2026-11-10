@@ -22,7 +22,6 @@ export const sunopsProject: PortfolioProject = {
     "Prisma",
     "PostgreSQL",
     "Tailwind CSS",
-    "Leaflet",
   ],
   status: "development",
   year: 2026,

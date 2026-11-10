@@ -1,0 +1,19 @@
+{
+  "name": "soridev/portfolio-contact-backend",
+  "description": "Backend SMTP en PHP para el formulario de contacto de soridev.com sobre Apache/Hostinger.",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "phpmailer/phpmailer": "^6.9"
+  },
+  "autoload": {
+    "psr-4": {
+      "SoriDev\\Contact\\": "src/"
+    }
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true
+  }
+}
+

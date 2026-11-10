@@ -1,4 +1,5 @@
 import { BrandLogo } from "@/components/layout/BrandLogo";
+import { ContactHeaderLink } from "@/components/layout/ContactHeaderLink";
 import { NavLinks } from "@/components/layout/NavLinks";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { siteConfig } from "@/lib/site";
@@ -51,13 +52,7 @@ export function SiteHeader() {
             <span className="hidden sm:inline">LinkedIn</span>
           </a>
 
-          <a
-            href={siteConfig.links.email}
-            className="inline-flex min-h-9 items-center whitespace-nowrap rounded-full border border-portfolio-accent/45 bg-portfolio-accent/10 px-3.5 py-1.5 text-xs font-medium text-portfolio-text transition-colors hover:border-portfolio-accent hover:bg-portfolio-accent/20 sm:px-4 sm:text-sm"
-            aria-label={`Enviar email a ${siteConfig.contactEmail}`}
-          >
-            Contacto
-          </a>
+          <ContactHeaderLink />
         </nav>
       </PageContainer>
     </header>

@@ -2,6 +2,26 @@
 
 Registro de sesiones. Entrada máxima: diez líneas. Se conservan detalladas las últimas diez; las anteriores se resumen en "Historial resumido".
 
+## [2026-11-10] — Cierre de sesión: Unidad 009, ajustes de UX en `/contacto` y limpieza de Git
+* **Objetivo:** cerrar el ciclo de contacto en Apache/Hostinger, corregir el export RSC en Windows y limpiar `.next/` del repositorio.
+* **Decisiones:**
+  * Añadido [scripts/fix-export-segments.mjs](scripts/fix-export-segments.mjs) al script `build` para aplanar subdirectorios `__next.*` en `out/`.
+  * Ajustado [ContactForm.tsx](src/components/contact/ContactForm.tsx) (`<fieldset key={resetCount}>` y temporizador de 5 s) y el copy profesional de `/contacto`.
+  * Actualizado `.gitignore` (incluyendo `*.tsbuildinfo`) y purgados `.next/` y `tsconfig.tsbuildinfo` de `origin/main` (`5610eb4`).
+* **Verificación:** backend PHP verificado (`php -l`, `php backend/tests/run.php` `9/9`) y envío SMTP real confirmado por el Tech Lead.
+* **Pendiente:**
+  - [ ] Ejecutar `npx tsc --noEmit`, `npm run lint`, `npm run build`, subir `out/` a `public_html/` y crear rama + commit (`git-workflow`).
+
+## [2026-11-10] — Unidad 008: Backend Apache (PHP) y página `/contacto`
+* **Objetivo:** habilitar contacto directo desde la web estática mediante backend PHP ejecutable en Apache (Hostinger hPanel).
+* **Decisiones:**
+  * Backend desacoplado en `backend/src/` con `phpmailer/phpmailer` (SMTP autenticado en `smtp.hostinger.com:465`), validaciones fail-fast, protección contra inyección `\r\n`, honeypot, tiempo mínimo y rate-limit por hash de IP.
+  * Punto de entrada `public/api/contact.php` + `.htaccess` y resolución de `backend/` + `.env` fuera de `public_html/`.
+  * Página estática `/contacto` (`ContactForm` accesible con `:user-invalid` y `aria-live`) y enlace desde `SiteHeader` / `SiteFooter`.
+* **Verificación:** backend PHP compilado (`phpmailer/phpmailer v6.12.0`), `php -l` sin errores, autoload verificado y `php backend/tests/run.php` (`9 pasadas, 0 fallidas`).
+* **Pendiente:**
+  - [ ] Ejecutar `npx tsc --noEmit`, `npm run lint` y `npm run build`.
+
 ## [2026-11-10] — Unidad 007: Organización funcional de `src/components/`
 * **Objetivo:** agrupar los 26 componentes de `src/components/` según su función sin alterar UI ni contratos.
 * **Decisiones:**
