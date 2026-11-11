@@ -13,3 +13,4 @@ description: "Aplica al crear commits, ramas o preparar cambios en git: formato 
 ## Ramas
 * Prohibido hacer commits directos en `main` o `develop`.
 * Nombres: `feature/<nombre>`, `fix/<nombre>`, `refactor/<nombre>`.
+

@@ -27,7 +27,7 @@ interface ElectricalStationSpec {
   readonly symbol: ElectricalSymbolKind;
   readonly xPercent: number;
   readonly yPercent: number;
-  readonly accent: "green" | "cyan" | "blue";
+  readonly accent: "yellow" | "green" | "cyan" | "blue";
 }
 
 interface TechEndpointSpec {
@@ -40,12 +40,12 @@ interface TechEndpointSpec {
 
 const STAGE_STYLE: Record<TraceStage, { wire: string; accent: string }> = {
   dc: {
-    wire: "rgba(61, 214, 140, 0.48)",
-    accent: "#3dd68c",
+    wire: "rgba(250, 204, 21, 0.48)",
+    accent: "#facc15",
   },
   ac: {
-    wire: "rgba(92, 225, 230, 0.46)",
-    accent: "#5ce1e6",
+    wire: "rgba(253, 224, 71, 0.44)",
+    accent: "#fde047",
   },
   binary: {
     wire: "rgba(125, 211, 252, 0.48)",
@@ -343,12 +343,12 @@ function buildKnowledgeTraces(finalYPercent: number): readonly CircuitTraceSpec[
 }
 
 const ELECTRICAL_STATIONS: readonly ElectricalStationSpec[] = [
-  { id: "pv-left", label: "String FV 01", symbol: "pv", xPercent: 15.3, yPercent: 5.0, accent: "green" },
-  { id: "pv-center", label: "Captación Solar", symbol: "pv", xPercent: 50.0, yPercent: 4.6, accent: "green" },
-  { id: "pv-right", label: "String FV 02", symbol: "pv", xPercent: 84.7, yPercent: 5.0, accent: "green" },
-  { id: "dc-breaker", label: "Protección DC", symbol: "breaker", xPercent: 12.5, yPercent: 24.2, accent: "green" },
-  { id: "inverter-main", label: "Inversor DC/AC", symbol: "inverter", xPercent: 50.0, yPercent: 23.3, accent: "cyan" },
-  { id: "inverter-aux", label: "Conversión AC", symbol: "wave", xPercent: 87.5, yPercent: 24.2, accent: "cyan" },
+  { id: "pv-left", label: "String FV 01", symbol: "pv", xPercent: 15.3, yPercent: 5.0, accent: "yellow" },
+  { id: "pv-center", label: "Captación Solar", symbol: "pv", xPercent: 50.0, yPercent: 4.6, accent: "yellow" },
+  { id: "pv-right", label: "String FV 02", symbol: "pv", xPercent: 84.7, yPercent: 5.0, accent: "yellow" },
+  { id: "dc-breaker", label: "Protección DC", symbol: "breaker", xPercent: 12.5, yPercent: 24.2, accent: "yellow" },
+  { id: "inverter-main", label: "Inversor DC/AC", symbol: "inverter", xPercent: 50.0, yPercent: 23.3, accent: "yellow" },
+  { id: "inverter-aux", label: "Conversión AC", symbol: "wave", xPercent: 87.5, yPercent: 24.2, accent: "yellow" },
   { id: "relay", label: "Relé · 0/1", symbol: "relay", xPercent: 10.4, yPercent: 45.0, accent: "blue" },
   { id: "bus-signal", label: "Bus · 0/1", symbol: "wave", xPercent: 50.0, yPercent: 44.2, accent: "blue" },
   { id: "esp32", label: "ESP32 · 0/1", symbol: "mcu", xPercent: 89.6, yPercent: 45.0, accent: "blue" },
@@ -540,11 +540,13 @@ function CircuitScene({ layerId, width, height, animated }: CircuitSceneProps) {
       {/* Estaciones eléctricas y de control */}
       {ELECTRICAL_STATIONS.map((station) => {
         const tone =
-          station.accent === "green"
-            ? "border-portfolio-green/60 text-portfolio-green shadow-[0_0_18px_rgba(61,214,140,0.18)]"
-            : station.accent === "cyan"
-              ? "border-cyan-400/55 text-cyan-300 shadow-[0_0_18px_rgba(92,225,230,0.16)]"
-              : "border-portfolio-accent/60 text-portfolio-accent shadow-[0_0_18px_rgba(107,159,255,0.18)]";
+          station.accent === "yellow"
+            ? "border-portfolio-yellow/65 text-portfolio-yellow shadow-[0_0_18px_rgba(250,204,21,0.22)]"
+            : station.accent === "green"
+              ? "border-portfolio-green/60 text-portfolio-green shadow-[0_0_18px_rgba(61,214,140,0.18)]"
+              : station.accent === "cyan"
+                ? "border-cyan-400/55 text-cyan-300 shadow-[0_0_18px_rgba(92,225,230,0.16)]"
+                : "border-portfolio-accent/60 text-portfolio-accent shadow-[0_0_18px_rgba(107,159,255,0.18)]";
 
         return (
           <div

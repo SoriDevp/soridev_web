@@ -11,6 +11,7 @@
   --color-portfolio-muted: #9aa9c7;
   --color-portfolio-accent: #6b9fff;
   --color-portfolio-green: #3dd68c;
+  --color-portfolio-yellow: #facc15;
 }
 
 :root {
@@ -29,12 +30,13 @@ body {
   line-height: 1.6;
   background-color: var(--color-portfolio-bg);
   background-image:
-    radial-gradient(circle at 12% 0%, rgba(107, 159, 255, 0.16) 0, transparent 38%),
-    radial-gradient(circle at 88% 8%, rgba(61, 214, 140, 0.1) 0, transparent 34%),
+    radial-gradient(circle at 12% 0%, rgba(107, 159, 255, 0.15) 0, transparent 38%),
+    radial-gradient(circle at 86% 6%, rgba(250, 204, 21, 0.08) 0, transparent 32%),
+    radial-gradient(circle at 50% 96%, rgba(61, 214, 140, 0.08) 0, transparent 36%),
     linear-gradient(to right, rgba(36, 48, 73, 0.16) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(36, 48, 73, 0.16) 1px, transparent 1px),
     linear-gradient(160deg, #0c1018 0%, #111827 52%, #0c1018 100%);
-  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px, 100% 100%;
 }
 
 h1,
@@ -423,6 +425,125 @@ a {
   .group:hover .rf-hover-ripple {
     animation: rf-ring-out 1.8s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
   }
+
+  @keyframes nav-orbit-arc {
+    to {
+      --nav-arc-angle: 360deg;
+    }
+  }
+
+  .site-nav-item:not([aria-current="page"]):hover::before,
+  .site-nav-item:not([aria-current="page"]):focus-visible::before {
+    animation: nav-orbit-arc 1.9s linear infinite;
+  }
+}
+
+@property --nav-arc-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.site-nav-item {
+  position: relative;
+  overflow: hidden;
+  transition:
+    color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-nav-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.86);
+  background: radial-gradient(
+    110% 140% at 50% 100%,
+    rgba(250, 204, 21, 0.15) 0%,
+    rgba(107, 159, 255, 0.1) 52%,
+    transparent 85%
+  );
+  transition:
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-nav-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  pointer-events: none;
+  opacity: 0;
+  background: conic-gradient(
+    from var(--nav-arc-angle),
+    transparent 0deg 205deg,
+    rgba(250, 204, 21, 0.35) 250deg,
+    #facc15 295deg,
+    #fde047 325deg,
+    #6b9fff 348deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-nav-item:not([aria-current="page"]):hover,
+.site-nav-item:not([aria-current="page"]):focus-visible {
+  color: var(--color-portfolio-text);
+  box-shadow: 0 0 18px -6px rgba(250, 204, 21, 0.45);
+}
+
+.site-nav-item:not([aria-current="page"]):hover::before,
+.site-nav-item:not([aria-current="page"]):focus-visible::before {
+  opacity: 1;
+}
+
+.site-nav-item:not([aria-current="page"]):hover::after,
+.site-nav-item:not([aria-current="page"]):focus-visible::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.site-nav-item svg,
+.site-nav-item img {
+  transition: filter 240ms ease-out;
+}
+
+.site-nav-item:hover svg,
+.site-nav-item:hover img,
+.site-nav-item[aria-current="page"] svg {
+  filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.65));
+}
+
+.site-nav-item[aria-current="page"] {
+  color: var(--color-portfolio-text);
+  box-shadow:
+    0 0 18px -5px rgba(250, 204, 21, 0.32),
+    inset 0 0 14px -8px rgba(107, 159, 255, 0.4);
+}
+
+.site-nav-item[aria-current="page"]::after {
+  opacity: 1;
+  transform: scale(1);
+  background: linear-gradient(
+    135deg,
+    rgba(250, 204, 21, 0.14),
+    rgba(107, 159, 255, 0.16)
+  );
+}
+
+.site-nav-item[aria-current="page"]::before {
+  opacity: 1;
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.85), rgba(107, 159, 255, 0.85));
 }
 
 .portfolio-card-interactive {

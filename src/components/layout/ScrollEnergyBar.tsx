@@ -41,7 +41,7 @@ export function ScrollEnergyBar() {
     >
       <div
         style={{ width: `${progress}%` }}
-        className="h-full bg-gradient-to-r from-portfolio-accent via-portfolio-green to-portfolio-accent shadow-[0_0_12px_rgba(61,214,140,0.75)] transition-[width] duration-100 ease-out"
+        className="h-full bg-gradient-to-r from-portfolio-yellow via-portfolio-accent to-portfolio-green shadow-[0_0_12px_rgba(250,204,21,0.65)] transition-[width] duration-100 ease-out"
       />
     </div>
   );

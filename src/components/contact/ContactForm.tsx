@@ -295,8 +295,8 @@ export function ContactForm() {
               <span
                 className={`relative block h-full rounded-full transition-all duration-500 ease-out ${
                   ready || status === "success"
-                    ? "w-full bg-gradient-to-r from-portfolio-accent via-portfolio-green to-portfolio-green signal-carrier-sweep shadow-[0_0_10px_rgba(61,214,140,0.55)]"
-                    : "w-0 bg-portfolio-accent"
+                    ? "w-full bg-portfolio-green signal-carrier-sweep shadow-[0_0_10px_rgba(61,214,140,0.55)]"
+                    : "w-0 bg-portfolio-green"
                 }`}
               />
             </div>

@@ -34,7 +34,7 @@ export function HomeHero() {
               {hasAccentPhrase ? (
                 <>
                   {headlinePrefix}
-                  <span className="bg-gradient-to-r from-portfolio-text via-portfolio-accent to-portfolio-green bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-portfolio-yellow via-portfolio-accent to-portfolio-green bg-clip-text text-transparent">
                     {headlineAccent}
                   </span>
                 </>
