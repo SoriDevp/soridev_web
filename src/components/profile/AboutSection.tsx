@@ -107,7 +107,7 @@ export function AboutSection({ headingLevel = "h1", showHeadline = true }: About
             </div>
 
             <div className="mt-8 border-t border-portfolio-line/80 pt-5 text-xs leading-relaxed text-portfolio-muted">
-              Perfil orientado a sistemas completos: desde instalaciones y sensores en campo hasta interfaces, APIs y despliegue.
+              Enfoque integral de producto: desde el diseño de interfaces y APIs hasta bases de datos, despliegue e integración con entornos técnicos.
             </div>
           </aside>
         </div>

@@ -2,9 +2,9 @@
 export const siteConfig = {
   brand: "SoriDev",
   name: "SoriDev",
-  title: "SoriDev — Software, Energía y Sistemas Conectados",
+  title: "SoriDev — Esteban Calo | Desarrollador de Software",
   description:
-    "Desarrollo de software orientado a energía, sistemas conectados y gestión técnica: aplicaciones multiplataforma, APIs, telemetría e integración entre el entorno físico y digital.",
+    "Portfolio de Esteban Calo: desarrollo de aplicaciones web, móviles y APIs con TypeScript, React, Next.js y Node.js, respaldado por experiencia previa en sistemas técnicos, industria y energía.",
   domain: "soridev.com",
   contactEmail: "contacto@soridev.com",
   logo: "/dibujo_soridev.svg",

@@ -1,16 +1,16 @@
 /** Titular de especialidad bajo el nombre en «Sobre mí» y portada. */
 export const aboutHeadline =
-  "Desarrollador de Software enfocado en Energía y Sistemas Conectados";
+  "Desarrollador de Software Multiplataforma y Web";
 
 /** Nombre mostrado en la sección personal (marca comercial en cabecera: SoriDev). */
 export const aboutName = "Esteban Calo";
 
 /** Párrafos de la narrativa profesional (perfil personal sin detalle de proyectos). */
 export const aboutParagraphs = [
-  "Soy Esteban Calo, estudiante de 2º de Desarrollo de Aplicaciones Multiplataforma (DAM) en el I.E.S. Chan do Monte, con formación previa en electricidad, electrónica y energías renovables. Mi perfil combina el desarrollo de software con una base técnica en instalaciones, equipos y procesos industriales.",
-  "Actualmente realizo prácticas en SIGA98, empresa especializada en el desarrollo de software y soluciones digitales para gestorías administrativas.",
-  "Me interesa trabajar en la intersección entre tecnología y energía: desarrollo de aplicaciones, tratamiento de datos, monitorización de sistemas, integración de dispositivos y automatización de procesos. Mi experiencia previa me permite entender tanto la parte de campo (instalaciones, sensores, cuadros, equipos) como la parte digital (backend, frontend, bases de datos, APIs).",
-  "Mi objetivo es seguir creciendo como desarrollador de software con una visión técnica amplia, capaz de aportar valor donde el software se conecta con el mundo físico y energético.",
+  "Soy Esteban Calo, estudiante de 2º de Desarrollo de Aplicaciones Multiplataforma (DAM) en el I.E.S. Chan do Monte, con formación previa en electricidad, electrónica y energías renovables. Combino el desarrollo de software con experiencia real en diagnóstico técnico, mantenimiento y procesos operativos.",
+  "Actualmente realizo prácticas de desarrollo en SIGA98, participando en aplicaciones y soluciones digitales orientadas a gestión administrativa con frontend, backend, bases de datos y APIs.",
+  "Trabajo en el desarrollo completo de aplicaciones —interfaces web y móviles, APIs, modelado de datos y automatización de procesos— y aporto una ventaja adicional cuando el proyecto requiere integrarse con dispositivos, telemetría o entornos industriales y energéticos.",
+  "Busco seguir creciendo en equipos de producto o ingeniería donde pueda aportar código mantenible, criterio de diagnóstico y capacidad para aprender con rapidez nuevas herramientas.",
 ];
 
 /** Clave tipada de icono vectorial para cada pilar de filosofía. */
