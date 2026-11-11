@@ -3,6 +3,7 @@ import { EducationSection } from "@/components/profile/EducationSection";
 import { ExperienceSection } from "@/components/profile/ExperienceSection";
 import { HomeHero } from "@/components/profile/HomeHero";
 import { PageShell } from "@/components/layout/PageShell";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 /** Home estática centrada en el perfil profesional, experiencia y formación. */
 export const dynamic = "force-static";
@@ -12,9 +13,15 @@ export default function Home() {
   return (
     <PageShell>
       <HomeHero />
-      <AboutSection headingLevel="h2" showHeadline={false} />
-      <ExperienceSection headingLevel="h2" />
-      <EducationSection headingLevel="h2" />
+      <ScrollReveal>
+        <AboutSection headingLevel="h2" showHeadline={false} />
+      </ScrollReveal>
+      <ScrollReveal>
+        <ExperienceSection headingLevel="h2" />
+      </ScrollReveal>
+      <ScrollReveal>
+        <EducationSection headingLevel="h2" />
+      </ScrollReveal>
     </PageShell>
   );
 }

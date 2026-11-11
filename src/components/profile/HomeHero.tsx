@@ -11,29 +11,46 @@ import { siteConfig } from "@/lib/site";
 export function HomeHero() {
   const featuredProject = getFeaturedProjects()[0];
   const previewSpecs = featuredProject?.limits?.slice(0, 4) ?? [];
+  const headlineAccent = "Energía y Sistemas Conectados";
+  const hasAccentPhrase = aboutHeadline.includes(headlineAccent);
+  const headlinePrefix = hasAccentPhrase
+    ? aboutHeadline.slice(0, aboutHeadline.indexOf(headlineAccent))
+    : aboutHeadline;
 
   return (
     <section className="w-full border-b border-portfolio-line/60">
       <PageContainer className="py-10 sm:py-14 lg:py-16">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="min-w-0 lg:col-span-7 xl:col-span-8">
-            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-portfolio-line bg-portfolio-panel/75 px-3.5 py-1.5 text-xs font-medium text-portfolio-muted">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-portfolio-green" aria-hidden="true" />
+            <div className="hero-stagger-1 inline-flex max-w-full items-center gap-2 rounded-full border border-portfolio-line bg-portfolio-panel/75 px-3.5 py-1.5 text-xs font-medium text-portfolio-muted">
+              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-portfolio-green opacity-65" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-portfolio-green" />
+              </span>
               <span className="truncate">{aboutName} · {siteConfig.brand}</span>
             </div>
 
-            <h1 className="mt-5 text-[clamp(2rem,1.35rem+2.2vw,3.35rem)] font-semibold leading-[1.1] tracking-tight text-portfolio-text">
-              {aboutHeadline}
+            <h1 className="hero-stagger-2 mt-5 text-[clamp(2rem,1.35rem+2.2vw,3.35rem)] font-semibold leading-[1.1] tracking-tight text-portfolio-text">
+              {hasAccentPhrase ? (
+                <>
+                  {headlinePrefix}
+                  <span className="bg-gradient-to-r from-portfolio-text via-portfolio-accent to-portfolio-green bg-clip-text text-transparent">
+                    {headlineAccent}
+                  </span>
+                </>
+              ) : (
+                aboutHeadline
+              )}
             </h1>
 
-            <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-portfolio-muted sm:text-lg">
+            <p className="hero-stagger-2 mt-5 max-w-[65ch] text-base leading-relaxed text-portfolio-muted sm:text-lg">
               {siteConfig.description}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="hero-stagger-3 mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href={projectsRoute}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-portfolio-accent/55 bg-portfolio-accent/15 px-5 py-2.5 text-sm font-medium text-portfolio-text transition-colors hover:border-portfolio-accent hover:bg-portfolio-accent/25"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-portfolio-accent/55 bg-portfolio-accent/15 px-5 py-2.5 text-sm font-medium text-portfolio-text transition-all hover:-translate-y-0.5 hover:border-portfolio-accent hover:bg-portfolio-accent/25 hover:shadow-lg hover:shadow-portfolio-accent/15"
               >
                 <span>Explorar proyectos ({projects.length})</span>
                 <span aria-hidden="true">→</span>
@@ -41,7 +58,7 @@ export function HomeHero() {
               <a
                 href={aboutCtas.cv.href}
                 download={aboutCtas.cv.fileName}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-portfolio-line bg-portfolio-panel/70 px-5 py-2.5 text-sm font-medium text-portfolio-text transition-colors hover:border-portfolio-accent hover:text-portfolio-accent"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-portfolio-line bg-portfolio-panel/70 px-5 py-2.5 text-sm font-medium text-portfolio-text transition-all hover:-translate-y-0.5 hover:border-portfolio-accent hover:text-portfolio-accent"
               >
                 <span>{aboutCtas.cv.label}</span>
                 <span aria-hidden="true">↓</span>
@@ -56,10 +73,10 @@ export function HomeHero() {
           </div>
 
           {featuredProject ? (
-            <aside className="min-w-0 lg:col-span-5 xl:col-span-4">
+            <aside className="hero-stagger-4 min-w-0 lg:col-span-5 xl:col-span-4">
               <Link
                 href={projectRoute(featuredProject.id)}
-                className="group block rounded-2xl border border-portfolio-line bg-portfolio-panel/80 p-6 shadow-xl shadow-black/25 backdrop-blur-sm transition-colors hover:border-portfolio-accent/60"
+                className="portfolio-card-interactive group block rounded-2xl border border-portfolio-line bg-portfolio-panel/80 p-6 shadow-xl shadow-black/25 backdrop-blur-sm"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3.5">

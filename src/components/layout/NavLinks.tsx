@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { aboutRoute, normalizeRoutePath, projectsRoute } from "@/lib/routes";
+import { homeRoute, normalizeRoutePath, projectsRoute } from "@/lib/routes";
 
 interface NavItem {
   readonly href: string;
@@ -15,8 +15,8 @@ interface NavLinksProps {
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { href: aboutRoute, label: "Sobre mí", matchPrefix: true },
-  { href: projectsRoute, label: "Proyectos" },
+  { href: homeRoute, label: "Inicio" },
+  { href: projectsRoute, label: "Proyectos", matchPrefix: true },
 ];
 
 /** Enlaces internos de cabecera con estado activo compatible con `trailingSlash: true`. */

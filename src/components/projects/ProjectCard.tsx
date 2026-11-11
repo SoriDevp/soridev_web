@@ -34,7 +34,7 @@ export function ProjectCard({ project, variant = "featured", headingLevel = "h3"
     return (
       <Link
         href={projectRoute(project.id)}
-        className="group grid min-w-0 grid-cols-1 overflow-hidden rounded-2xl border border-portfolio-line bg-portfolio-panel/80 shadow-lg shadow-black/20 backdrop-blur-sm transition-colors hover:border-portfolio-accent/60 lg:grid-cols-[1.25fr_0.75fr]"
+        className="portfolio-card-interactive group grid min-w-0 grid-cols-1 overflow-hidden rounded-2xl border border-portfolio-line bg-portfolio-panel/80 shadow-lg shadow-black/20 backdrop-blur-sm lg:grid-cols-[1.25fr_0.75fr]"
       >
         <div className="flex min-w-0 flex-col p-5 sm:p-8">
           <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
@@ -152,7 +152,7 @@ export function ProjectCard({ project, variant = "featured", headingLevel = "h3"
   return (
     <Link
       href={projectRoute(project.id)}
-      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-portfolio-line bg-portfolio-panel/80 shadow-lg shadow-black/20 backdrop-blur-sm transition-colors hover:border-portfolio-accent/60"
+      className="portfolio-card-interactive group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-portfolio-line bg-portfolio-panel/80 shadow-lg shadow-black/20 backdrop-blur-sm"
     >
       <div className="flex items-start justify-between gap-3 border-b border-portfolio-line/80 bg-portfolio-panel-soft/50 px-5 py-4">
         <div className="flex min-w-0 items-center gap-3.5">

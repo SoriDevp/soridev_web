@@ -5,6 +5,7 @@ import { BrandLogo } from "@/components/layout/BrandLogo";
 import { ContactHeaderLink } from "@/components/layout/ContactHeaderLink";
 import { NavLinks } from "@/components/layout/NavLinks";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { ScrollEnergyBar } from "@/components/layout/ScrollEnergyBar";
 import { siteConfig } from "@/lib/site";
 
 interface ToggleEventLike extends Event {
@@ -269,6 +270,7 @@ export function SiteHeader() {
           </nav>
         </div>
       </PageContainer>
+      <ScrollEnergyBar />
     </header>
   );
 }
