@@ -5,6 +5,10 @@ export const aboutHeadline =
 /** Nombre mostrado en la sección personal (marca comercial en cabecera: SoriDev). */
 export const aboutName = "Esteban Calo";
 
+/** Párrafo de bienvenida en el hero de portada, separado de los metadatos SEO. */
+export const aboutHeroIntro =
+  "Hola, soy Esteban. En este espacio muestro cómo construyo aplicaciones web, móviles y APIs —con Java, Spring, React y TypeScript—, sumando la disciplina técnica de mi etapa en industria y energía.";
+
 /** Párrafos de la narrativa profesional (perfil personal sin detalle de proyectos). */
 export const aboutParagraphs = [
   "Soy Esteban Calo, estudiante de 2º de Desarrollo de Aplicaciones Multiplataforma (DAM) en el I.E.S. Chan do Monte, con formación previa en electricidad, electrónica y energías renovables. Combino el desarrollo de software con experiencia real en diagnóstico técnico, mantenimiento y procesos operativos.",
