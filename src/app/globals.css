@@ -59,6 +59,7 @@ a {
 .portfolio-field:focus-visible {
   outline: 2px solid var(--color-portfolio-accent);
   outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(107, 159, 255, 0.14);
 }
 
 .portfolio-field:user-invalid,
@@ -331,6 +332,96 @@ a {
   .portfolio-scroll-reveal.is-visible {
     opacity: 1;
     translate: 0 0;
+  }
+
+  @keyframes form-shake {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    25% {
+      translate: -4px 0;
+    }
+    50% {
+      translate: 4px 0;
+    }
+    75% {
+      translate: -2px 0;
+    }
+  }
+
+  .portfolio-form-shake {
+    animation: form-shake 280ms ease-out;
+  }
+
+  @keyframes status-enter {
+    from {
+      opacity: 0;
+      translate: 0 0.4rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  .portfolio-status-enter {
+    animation: status-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes signal-sweep {
+    0% {
+      translate: -100% 0;
+    }
+    100% {
+      translate: 220% 0;
+    }
+  }
+
+  .signal-carrier-sweep::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    animation: signal-sweep 1.8s ease-in-out infinite;
+  }
+
+  @keyframes rf-wave-arc {
+    0%,
+    100% {
+      opacity: 0.28;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  .rf-arc-1,
+  .group:hover .rf-hover-arc-1 {
+    animation: rf-wave-arc 1.2s ease-in-out infinite;
+  }
+
+  .rf-arc-2,
+  .group:hover .rf-hover-arc-2 {
+    animation: rf-wave-arc 1.2s ease-in-out 0.35s infinite;
+  }
+
+  @keyframes rf-ring-out {
+    0% {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.18, 1.38);
+    }
+  }
+
+  .rf-button-ripple,
+  .group:hover .rf-hover-ripple {
+    animation: rf-ring-out 1.8s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
   }
 }
 
