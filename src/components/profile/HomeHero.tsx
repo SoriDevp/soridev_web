@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { StatusBadge } from "@/components/projects/StatusBadge";
-import { aboutCtas, aboutHeadline, aboutName } from "@/lib/about";
+import { aboutCtas, aboutHeadline, aboutHeroIntro, aboutName } from "@/lib/about";
 import { getFeaturedProjects, projects } from "@/lib/projects";
 import { projectRoute, projectsRoute } from "@/lib/routes";
 import { siteConfig } from "@/lib/site";
@@ -42,7 +42,7 @@ export function HomeHero() {
             </h1>
 
             <p className="hero-stagger-2 mt-5 max-w-[65ch] text-base leading-relaxed text-portfolio-muted sm:text-lg">
-              {siteConfig.description}
+              {aboutHeroIntro}
             </p>
 
             <div className="hero-stagger-3 mt-8 flex flex-wrap items-center gap-3">

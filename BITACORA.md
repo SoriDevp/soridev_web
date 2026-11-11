@@ -2,6 +2,13 @@
 
 Registro de sesiones. Entrada máxima: diez líneas. Se conservan detalladas las últimas diez; las anteriores se resumen en "Historial resumido".
 
+## [2026-11-11] — Cierre de Unidad 012: Bienvenida cercana en portada y alineación SEO
+* **Objetivo:** separar la presentación visible de `HomeHero` de los metadatos SEO y actualizar `siteConfig.description` con el stack vigente.
+* **Decisiones:**
+  * Añadido `aboutHeroIntro` en `src/lib/about.ts` y enlazado en `HomeHero.tsx` con apertura directa en primera persona evitando fórmulas genéricas de bienvenida.
+  * Actualizado `siteConfig.description` en `src/lib/site.ts` para incluir `Java`, `Spring`, `React`, `TypeScript` y `Node.js` en buscadores y tarjetas OpenGraph.
+* **Verificación:** `npx tsc --noEmit` (código `0`) y `npm run build` (código `0`, 10/10 rutas estáticas y 6 segmentos RSC normalizados en `out/`).
+
 ## [2026-11-11] — Conversión del logotipo SVG a trazados vectoriales
 * **Objetivo:** resolver el fallo de carga de la fuente `Audiowide` en `public/dibujo_soridev_1.svg`.
 * **Decisiones:**
