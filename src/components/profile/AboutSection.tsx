@@ -1,5 +1,6 @@
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PhilosophyCard } from "@/components/profile/PhilosophyCard";
+import { SectionQuote } from "@/components/ui/SectionQuote";
 import { TagList } from "@/components/ui/TagList";
 import {
   aboutCtas,
@@ -7,7 +8,9 @@ import {
   aboutName,
   aboutParagraphs,
   aboutPhilosophy,
-  aboutTechStack,
+  aboutPhilosophyQuote,
+  aboutStackQuote,
+  aboutTechStackGroups,
 } from "@/lib/about";
 
 interface AboutSectionProps {
@@ -97,17 +100,22 @@ export function AboutSection({ headingLevel = "h1", showHeadline = true }: About
               <SubHeading className="mt-2 text-lg font-semibold text-portfolio-text">
                 Stack y herramientas principales
               </SubHeading>
-              <p className="mt-2 text-sm leading-relaxed text-portfolio-muted">
-                Tecnologías aplicadas entre desarrollo web, servicios backend, automatización y hardware conectado.
-              </p>
+              <SectionQuote quote={aboutStackQuote} />
 
-              <div className="mt-6">
-                <TagList tags={[...aboutTechStack]} />
+              <div className="mt-6 space-y-5">
+                {aboutTechStackGroups.map((group) => (
+                  <div key={group.label}>
+                    <p className="mb-2.5 text-xs font-medium uppercase tracking-wider text-portfolio-muted">
+                      {group.label}
+                    </p>
+                    <TagList tags={[...group.tags]} />
+                  </div>
+                ))}
               </div>
             </div>
 
             <div className="mt-8 border-t border-portfolio-line/80 pt-5 text-xs leading-relaxed text-portfolio-muted">
-              Perfil orientado a sistemas completos: desde instalaciones y sensores en campo hasta interfaces, APIs y despliegue.
+              Enfoque integral de producto: desde el diseño de interfaces y APIs hasta bases de datos, despliegue e integración con entornos técnicos.
             </div>
           </aside>
         </div>
@@ -116,6 +124,7 @@ export function AboutSection({ headingLevel = "h1", showHeadline = true }: About
           <SubHeading className="text-lg font-semibold text-portfolio-text sm:text-xl">
             Mi filosofía de trabajo
           </SubHeading>
+          <SectionQuote quote={aboutPhilosophyQuote} />
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {aboutPhilosophy.map((pillar) => (
               <PhilosophyCard

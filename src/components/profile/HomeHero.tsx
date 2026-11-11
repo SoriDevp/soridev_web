@@ -11,7 +11,7 @@ import { siteConfig } from "@/lib/site";
 export function HomeHero() {
   const featuredProject = getFeaturedProjects()[0];
   const previewSpecs = featuredProject?.limits?.slice(0, 4) ?? [];
-  const headlineAccent = "Energía y Sistemas Conectados";
+  const headlineAccent = "Multiplataforma y Web";
   const hasAccentPhrase = aboutHeadline.includes(headlineAccent);
   const headlinePrefix = hasAccentPhrase
     ? aboutHeadline.slice(0, aboutHeadline.indexOf(headlineAccent))

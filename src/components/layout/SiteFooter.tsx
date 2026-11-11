@@ -16,7 +16,7 @@ export function SiteFooter() {
             © {year} {siteConfig.brand} — {siteConfig.domain}
           </p>
           <p className="mt-1 text-xs text-portfolio-muted">
-            Portfolio técnico de software, energía y sistemas conectados.
+            Portfolio de desarrollo de software · aplicaciones web, móviles y APIs.
           </p>
         </div>
 

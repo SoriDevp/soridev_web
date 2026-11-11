@@ -11,7 +11,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: `Contacto | ${siteConfig.brand}`,
   description:
-    "Contacta con Esteban Calo (SoriDev) para conocer mi perfil profesional, entrevistas y oportunidades en desarrollo de software, energía y sistemas conectados.",
+    "Contacta con Esteban Calo (SoriDev) para conocer mi perfil profesional, concertar entrevistas o valorar oportunidades en desarrollo de software.",
 };
 
 /** Página `/contacto` con formulario directo y canales alternativos. */

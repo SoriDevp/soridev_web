@@ -1,16 +1,16 @@
 /** Titular de especialidad bajo el nombre en «Sobre mí» y portada. */
 export const aboutHeadline =
-  "Desarrollador de Software enfocado en Energía y Sistemas Conectados";
+  "Desarrollador de Software Multiplataforma y Web";
 
 /** Nombre mostrado en la sección personal (marca comercial en cabecera: SoriDev). */
 export const aboutName = "Esteban Calo";
 
 /** Párrafos de la narrativa profesional (perfil personal sin detalle de proyectos). */
 export const aboutParagraphs = [
-  "Soy Esteban Calo, estudiante de 2º de Desarrollo de Aplicaciones Multiplataforma (DAM) en el I.E.S. Chan do Monte, con formación previa en electricidad, electrónica y energías renovables. Mi perfil combina el desarrollo de software con una base técnica en instalaciones, equipos y procesos industriales.",
-  "Actualmente realizo prácticas en SIGA98, empresa especializada en el desarrollo de software y soluciones digitales para gestorías administrativas.",
-  "Me interesa trabajar en la intersección entre tecnología y energía: desarrollo de aplicaciones, tratamiento de datos, monitorización de sistemas, integración de dispositivos y automatización de procesos. Mi experiencia previa me permite entender tanto la parte de campo (instalaciones, sensores, cuadros, equipos) como la parte digital (backend, frontend, bases de datos, APIs).",
-  "Mi objetivo es seguir creciendo como desarrollador de software con una visión técnica amplia, capaz de aportar valor donde el software se conecta con el mundo físico y energético.",
+  "Soy Esteban Calo, estudiante de 2º de Desarrollo de Aplicaciones Multiplataforma (DAM) en el I.E.S. Chan do Monte, con formación previa en electricidad, electrónica y energías renovables. Combino el desarrollo de software con experiencia real en diagnóstico técnico, mantenimiento y procesos operativos.",
+  "Actualmente realizo prácticas de desarrollo en SIGA98, participando en aplicaciones y soluciones digitales orientadas a gestión administrativa con frontend, backend, bases de datos y APIs.",
+  "Trabajo en el desarrollo completo de aplicaciones —interfaces web y móviles, APIs, modelado de datos y automatización de procesos— y aporto una ventaja adicional cuando el proyecto requiere integrarse con dispositivos, telemetría o entornos industriales y energéticos.",
+  "Busco seguir creciendo en equipos de producto o ingeniería donde pueda aportar código mantenible, criterio de diagnóstico y capacidad para aprender con rapidez nuevas herramientas.",
 ];
 
 /** Clave tipada de icono vectorial para cada pilar de filosofía. */
@@ -22,6 +22,10 @@ export interface PhilosophyPillar {
   title: string;
   description: string;
 }
+
+/** Cita principal que abre el bloque «Mi filosofía de trabajo». */
+export const aboutPhilosophyQuote =
+  "No finjo saberlo todo: pregunto lo necesario, estudio lo que falta y respondo con trabajo que se pueda comprobar.";
 
 /** Bloque «Mi filosofía de trabajo». */
 export const aboutPhilosophy: PhilosophyPillar[] = [
@@ -71,6 +75,10 @@ export interface ExperienceEntry {
   readonly current?: boolean;
 }
 
+/** Cita de apertura del bloque «Experiencia profesional». */
+export const aboutExperienceQuote =
+  "Cada etapa me enseñó lo mismo con herramientas distintas: escuchar al equipo, asumir responsabilidad y dejar las cosas funcionando.";
+
 /** Experiencia profesional y prácticas. */
 export const aboutExperience: readonly ExperienceEntry[] = [
   {
@@ -80,8 +88,8 @@ export const aboutExperience: readonly ExperienceEntry[] = [
     summary:
       "Prácticas en empresa especializada en el desarrollo de software y soluciones digitales para gestorías administrativas.",
     highlights: [
-      "Desarrollo de aplicaciones y soluciones digitales orientadas a gestión administrativa",
-      "Trabajo práctico con backend, frontend, bases de datos y APIs",
+      "Desarrollo de una aplicación de gestión de incidencias con backend en Java / Spring y frontend en React",
+      "Trabajo práctico con APIs, bases de datos relacionales y soluciones digitales orientadas a gestión administrativa",
     ],
     current: true,
   },
@@ -121,6 +129,10 @@ export const aboutExperience: readonly ExperienceEntry[] = [
     ],
   },
 ];
+
+/** Cita de apertura del bloque «Formación». */
+export const aboutEducationQuote =
+  "La mejor formación es la que enseña a pensar por uno mismo y a no quedarse quieto cuando aparece algo nuevo.";
 
 /** Formación reglada oficial. */
 export const aboutEducation: readonly EducationEntry[] = [
@@ -178,29 +190,38 @@ export const aboutCtas = {
   },
 } as const;
 
+/** Cita de apertura del bloque «Stack y herramientas principales». */
+export const aboutStackQuote =
+  "Aquí está lo que ya he usado en proyectos reales; si tu equipo trabaja con otra herramienta, tengo base para ponerme al día rápido.";
+
+/** Grupo temático de tecnologías mostradas en «Sobre mí». */
+export interface TechStackGroup {
+  readonly label: string;
+  readonly tags: readonly string[];
+}
+
 /**
- * Stack tecnológico principal mostrado en «Sobre mí».
+ * Stack tecnológico principal mostrado en «Sobre mí», agrupado para evitar listas planas extensas.
  * Solo incluir etiquetas con icono en `tech-icons.ts` o añadir el SVG a `O:\Soriyama.dev\Icons`.
  */
-export const aboutTechStack = [
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Node.js",
-  "NestJS",
-  "Prisma",
-  "PostgreSQL",
-  "Java",
-  "SQL",
-  "C++",
-  "Docker",
-  "Android",
-  "Capacitor",
-  "Tailwind CSS",
-  "Linux",
-  "JavaScript",
-  "HTML",
-  "CSS",
-  "Git",
-  "GitHub",
-] as const;
+export const aboutTechStackGroups: readonly TechStackGroup[] = [
+  {
+    label: "Uso en proyectos",
+    tags: [
+      "Java",
+      "Spring",
+      "React",
+      "TypeScript",
+      "Next.js",
+      "Tailwind CSS",
+      "Node.js",
+      "NestJS",
+      "SQL",
+      "Android",
+    ],
+  },
+  {
+    label: "Base y entorno",
+    tags: ["C++", "Docker", "Linux", "Git"],
+  },
+];
