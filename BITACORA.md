@@ -2,6 +2,13 @@
 
 Registro de sesiones. Entrada máxima: diez líneas. Se conservan detalladas las últimas diez; las anteriores se resumen en "Historial resumido".
 
+## [2026-11-11] — Conversión del logotipo SVG a trazados vectoriales
+* **Objetivo:** resolver el fallo de carga de la fuente `Audiowide` en `public/dibujo_soridev_1.svg`.
+* **Decisiones:**
+  * Diagnóstico: al renderizar el SVG mediante `<img>` en `BrandLogo` y `layout.tsx`, el navegador bloquea peticiones externas (`@import` de Google Fonts y fuentes locales externas).
+  * Conversión de `<text>` (`<SoriDev/>`) a `<path>` cerrados en `public/dibujo_soridev_1.svg` manteniendo escala, `viewBox` y colores, eliminando el `@import` y los metadatos de Inkscape (`dibujo_soridev.svg` intacto).
+* **Pendiente:** validar visualmente con `npm run dev`, ejecutar `npm run build` y confirmar commit de `src/lib/site.ts` y `public/dibujo_soridev_1.svg`.
+
 ## [2026-11-11] — Cierre de Unidad 011: Reenfoque generalista de inicio, citas de perfil y stack agrupado
 * **Objetivo:** evitar descartes tempranos en selección generalista sin perder la diferenciación técnica previa, reforzar la confianza con citas propias y ordenar el bloque de stack.
 * **Decisiones:**
