@@ -4,6 +4,7 @@ import type { PortfolioProject, ProjectCategory, ProjectStatus } from "@/lib/pro
 
 export type {
   PortfolioProject,
+  ProjectArchitectureNode,
   ProjectCategory,
   ProjectComponent,
   ProjectLink,

@@ -2,6 +2,14 @@
 
 Registro de sesiones. Entrada máxima: diez líneas. Se conservan detalladas las últimas diez; las anteriores se resumen en "Historial resumido".
 
+## [2026-11-11] — Rama `feature/interactive-improvements`: fichas técnicas, circuito de inicio y animaciones UX
+* **Objetivo:** definir qué exponer de `SunOps` (proyecto privado), añadir flujos interactivos de arquitectura, simulador real de `EMA` y pulido visual/animación en portada y `/contacto`.
+* **Decisiones:**
+  * `SunOps` documentado por arquitectura (`Web Admin -> Mobile Offline -> API/PDF -> Verify QR` + `Shared Contracts`) sin exponer código ni métricas SCADA falsas; `EMA` con simulador edge-first (`EmaLiveSimulator`) dentro de `/proyectos/ema` y scroll-spy (`ProjectComponentsNav`).
+  * Portada (`/`) sin catálogo de proyectos: circuito SVG continuo (`SolarToSoftwareCircuit`, `absolute inset-0` desvinculado del scroll, `ResizeObserver` `1:1`) desde fotovoltaica y electricidad (`--color-portfolio-yellow: #facc15`) hasta lenguajes (`public/tech/`) y **Conocimiento**.
+  * Navegación, paleta y `/contacto`: iconos `16×16` uniformes y órbita eléctrica (`@property --nav-arc-angle`) en `.site-nav-item`, «Inicio» en `NavLinks`, timeline en `ExperienceSection`, `ScrollEnergyBar`, `CopyEmailPill` y barra de señal verde + ondas RF en `ContactForm`.
+* **Pendiente:** confirmar los últimos cambios en `feature/interactive-improvements` (`git commit`), ejecutar `npx tsc --noEmit`, `npm run lint`, `npm run build` y fusionar en `main`.
+
 ## [2026-11-10] — Cierre de Unidad 010: Menú móvil en cabecera y adaptación responsive de subcomponentes
 * **Objetivo:** eliminar el desbordamiento horizontal en móvil en `SiteHeader` y en la sección/tarjetas de subcomponentes de proyecto.
 * **Decisiones:**

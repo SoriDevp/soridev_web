@@ -33,4 +33,5 @@ Están en [`resources/plantillas.md`](./resources/plantillas.md). Lee solo la se
 Cada archivo empieza con la línea de trazabilidad de la plantilla, que enlaza con el anterior y el siguiente.
 
 ## 5. Cierre
-Añade una línea a `BITACORA.md` con el número de unidad y su resultado.
+* Añade una línea a `BITACORA.md` con el número de unidad y su resultado.
+* Al cerrar un trabajo con cambios pendientes, incluye al final los comandos exactos en PowerShell para añadir los cambios (git add), el mensaje de commit (git commit -m "tipo(alcance): descripción") y la subida de la rama (git push), sin ejecutar commit ni push sin confirmación previa.

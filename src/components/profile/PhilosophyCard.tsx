@@ -42,8 +42,8 @@ export function PhilosophyCard({ pillar, headingLevel = "h4" }: PhilosophyCardPr
   const HeadingTag = headingLevel;
 
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-portfolio-line bg-portfolio-panel/65 p-5 sm:p-6">
-      <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-portfolio-accent/35 bg-portfolio-accent/10 text-portfolio-accent">
+    <article className="portfolio-card-interactive group flex h-full flex-col rounded-2xl border border-portfolio-line bg-portfolio-panel/65 p-5 sm:p-6">
+      <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-portfolio-accent/35 bg-portfolio-accent/10 text-portfolio-accent transition-transform duration-200 group-hover:scale-105 group-hover:border-portfolio-accent/60">
         <PillarSvg icon={pillar.icon} />
       </div>
       <HeadingTag className="mt-4 text-base font-semibold text-portfolio-text">{pillar.title}</HeadingTag>

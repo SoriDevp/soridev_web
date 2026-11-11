@@ -41,7 +41,9 @@ export function EducationSection({ headingLevel = "h2" }: EducationSectionProps)
               {aboutEducation.map((item) => (
                 <li
                   key={`${item.title}-${item.period}`}
-                  className="rounded-xl border border-portfolio-line/80 bg-portfolio-panel-soft/60 p-4 sm:p-5"
+                  className={`portfolio-card-interactive rounded-xl border bg-portfolio-panel-soft/60 p-4 sm:p-5 ${
+                    item.inProgress ? "border-portfolio-green/40" : "border-portfolio-line/80"
+                  }`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
@@ -59,7 +61,10 @@ export function EducationSection({ headingLevel = "h2" }: EducationSectionProps)
                       }`}
                     >
                       {item.inProgress ? (
-                        <span className="h-1.5 w-1.5 rounded-full bg-portfolio-green" aria-hidden="true" />
+                        <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-portfolio-green opacity-65" />
+                          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-portfolio-green" />
+                        </span>
                       ) : null}
                       <span>{item.period}</span>
                     </span>

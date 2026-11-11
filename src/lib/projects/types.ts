@@ -27,6 +27,18 @@ export interface ProjectLink {
   url: string;
 }
 
+/** Nodo dentro del diagrama interactivo de flujo de arquitectura. */
+export interface ProjectArchitectureNode {
+  readonly id: string;
+  readonly title: string;
+  readonly layer: string;
+  readonly summary: string;
+  /** Protocolo o contrato hacia el siguiente eslabón del flujo. */
+  readonly protocolToNext?: string;
+  /** ID del subcomponente asociado para navegación directa (#id). */
+  readonly targetComponentId?: string;
+}
+
 /** Pieza de un ecosistema (firmware, cloud, app, etc.). */
 export interface ProjectComponent {
   id: string;
@@ -70,6 +82,8 @@ export interface PortfolioProject {
   capabilities?: string[];
   /** Límites o métricas clave del sistema. */
   limits?: ProjectSpec[];
+  /** Flujo interactivo de arquitectura de extremo a extremo. */
+  architectureFlow?: readonly ProjectArchitectureNode[];
   /** Enlaces a documentación pública o repositorios de portfolio. */
   links: ProjectLink[];
 }

@@ -5,6 +5,7 @@ import { BrandLogo } from "@/components/layout/BrandLogo";
 import { ContactHeaderLink } from "@/components/layout/ContactHeaderLink";
 import { NavLinks } from "@/components/layout/NavLinks";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { ScrollEnergyBar } from "@/components/layout/ScrollEnergyBar";
 import { siteConfig } from "@/lib/site";
 
 interface ToggleEventLike extends Event {
@@ -223,18 +224,20 @@ export function SiteHeader() {
                   rel="noopener noreferrer"
                   aria-label="Perfil de GitHub de SoriDev"
                   onClick={closeMenu}
-                  className="site-nav-item inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium text-portfolio-muted transition-colors hover:bg-portfolio-panel/70 hover:text-portfolio-text sm:text-sm"
+                  className="site-nav-item inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium text-portfolio-muted sm:text-sm"
                 >
                   <span className="inline-flex items-center gap-2">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- SVG de marca estático con tamaño fijo. */}
-                    <img
-                      src="/tech/github-mark-white.svg"
-                      alt=""
-                      width={16}
-                      height={16}
-                      className="h-4 w-4 shrink-0 opacity-85"
-                      aria-hidden="true"
-                    />
+                    <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- SVG de marca estático con tamaño fijo. */}
+                      <img
+                        src="/tech/github-mark-white.svg"
+                        alt=""
+                        width={16}
+                        height={16}
+                        className="h-4 w-4 shrink-0 opacity-85"
+                        aria-hidden="true"
+                      />
+                    </span>
                     <span>GitHub</span>
                   </span>
                 </a>
@@ -247,18 +250,20 @@ export function SiteHeader() {
                   rel="noopener noreferrer"
                   aria-label="Perfil de LinkedIn de Esteban Calo"
                   onClick={closeMenu}
-                  className="site-nav-item inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium text-portfolio-muted transition-colors hover:bg-portfolio-panel/70 hover:text-portfolio-text sm:text-sm"
+                  className="site-nav-item inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium text-portfolio-muted sm:text-sm"
                 >
                   <span className="inline-flex items-center gap-2">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- SVG de marca estático con tamaño fijo. */}
-                    <img
-                      src="/tech/linkedin.svg"
-                      alt=""
-                      width={15}
-                      height={15}
-                      className="h-3.5 w-3.5 shrink-0 opacity-85"
-                      aria-hidden="true"
-                    />
+                    <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- SVG de marca estático con tamaño fijo. */}
+                      <img
+                        src="/tech/linkedin.svg"
+                        alt=""
+                        width={15}
+                        height={15}
+                        className="h-3.5 w-3.5 shrink-0 opacity-85"
+                        aria-hidden="true"
+                      />
+                    </span>
                     <span>LinkedIn</span>
                   </span>
                 </a>
@@ -269,6 +274,7 @@ export function SiteHeader() {
           </nav>
         </div>
       </PageContainer>
+      <ScrollEnergyBar />
     </header>
   );
 }

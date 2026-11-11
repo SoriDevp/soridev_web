@@ -28,12 +28,20 @@ const STATUS_STYLES: Record<ProjectStatus, { badge: string; dot: string }> = {
 export function StatusBadge({ status }: StatusBadgeProps) {
   const label = projectStatusLabel(status);
   const style = STATUS_STYLES[status];
+  const isAnimated = status === "live" || status === "beta";
 
   return (
     <span
       className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${style.badge}`}
     >
-      <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} aria-hidden="true" />
+      <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+        {isAnimated ? (
+          <span
+            className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-65 ${style.dot}`}
+          />
+        ) : null}
+        <span className={`relative inline-flex h-1.5 w-1.5 rounded-full ${style.dot}`} />
+      </span>
       <span>{label}</span>
     </span>
   );
