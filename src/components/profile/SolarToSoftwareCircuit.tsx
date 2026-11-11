@@ -639,7 +639,6 @@ function getReducedMotionSnapshot(): boolean {
 export function SolarToSoftwareCircuit() {
   const instanceId = useId().replace(/:/g, "");
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const highlightRef = useRef<HTMLDivElement | null>(null);
   const [size, setSize] = useState<{ width: number; height: number }>({
     width: 1440,
     height: 2400,
@@ -673,50 +672,6 @@ export function SolarToSoftwareCircuit() {
     };
   }, []);
 
-  useEffect(() => {
-    const container = containerRef.current;
-    const highlight = highlightRef.current;
-    if (!container || !highlight || typeof window === "undefined" || reducedMotion) {
-      return;
-    }
-
-    let rafId = 0;
-    let pointerX = -400;
-    let pointerY = -400;
-
-    const commitPosition = () => {
-      rafId = 0;
-      const rect = container.getBoundingClientRect();
-      highlight.style.setProperty("--circuit-x", `${pointerX - rect.left}px`);
-      highlight.style.setProperty("--circuit-y", `${pointerY - rect.top}px`);
-      highlight.style.opacity = "0.55";
-    };
-
-    const handlePointerMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(commitPosition);
-      }
-    };
-
-    const handlePointerLeave = () => {
-      highlight.style.opacity = "0";
-    };
-
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    document.addEventListener("pointerleave", handlePointerLeave, { passive: true });
-
-    return () => {
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-      }
-      window.removeEventListener("pointermove", handlePointerMove);
-      document.removeEventListener("pointerleave", handlePointerLeave);
-    };
-  }, [reducedMotion]);
-
   return (
     <div
       ref={containerRef}
@@ -726,24 +681,6 @@ export function SolarToSoftwareCircuit() {
       <div className="absolute inset-0 opacity-[0.26]">
         <CircuitScene
           layerId={`${instanceId}-base`}
-          width={size.width}
-          height={size.height}
-          animated={!reducedMotion}
-        />
-      </div>
-
-      <div
-        ref={highlightRef}
-        className="absolute inset-0 opacity-0 transition-opacity duration-300"
-        style={{
-          maskImage:
-            "radial-gradient(400px circle at var(--circuit-x, -400px) var(--circuit-y, -400px), black 0%, transparent 72%)",
-          WebkitMaskImage:
-            "radial-gradient(400px circle at var(--circuit-x, -400px) var(--circuit-y, -400px), black 0%, transparent 72%)",
-        }}
-      >
-        <CircuitScene
-          layerId={`${instanceId}-glow`}
           width={size.width}
           height={size.height}
           animated={!reducedMotion}

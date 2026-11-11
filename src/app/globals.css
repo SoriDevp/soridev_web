@@ -546,6 +546,14 @@ a {
   background: linear-gradient(135deg, rgba(250, 204, 21, 0.85), rgba(107, 159, 255, 0.85));
 }
 
+.hero-energy-gradient {
+  color: var(--color-portfolio-yellow);
+  background-image: linear-gradient(90deg, #facc15 0%, #6b9fff 52%, #3dd68c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .portfolio-card-interactive {
   transition:
     border-color 220ms ease-out,
