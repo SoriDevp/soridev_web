@@ -23,4 +23,4 @@
 ## 4. Verificación
 * **Comando o test:** `npx tsc --noEmit`, `npm run lint` y `npm run build`
 * **Salida esperada:** compilación de tipos, linter y generación estática sin errores, y renderizado correcto del `<h1>` con el nuevo fragmento resaltado en `/`.
-* **Salida real:** cierre confirmado por el Tech Lead; pendiente ejecución en local (`AGENTS.md`, regla 3).
+* **Salida real:** `npx tsc --noEmit` (código `0`), `npm run build` (código `0`, 10/10 páginas estáticas y 6 segmentos RSC normalizados en `out/`); `npm run lint` falló por el import preexistente de `eslint-config-next/core-web-vitals` en `eslint.config.mjs`.
