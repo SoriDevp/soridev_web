@@ -4,13 +4,14 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 
 interface PageShellProps {
   readonly children: React.ReactNode;
+  readonly backdrop?: React.ReactNode;
 }
 
 /** Envoltorio común con foco ambiental reactivo, enlace de salto accesible, cabecera y pie. */
-export function PageShell({ children }: PageShellProps) {
+export function PageShell({ children, backdrop }: PageShellProps) {
   return (
     <div className="relative flex min-h-dvh flex-col">
-      <CursorSpotlight />
+      {backdrop !== undefined ? backdrop : <CursorSpotlight />}
       <a href="#main-content" className="skip-link">
         Saltar al contenido principal
       </a>

@@ -9,7 +9,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="w-full border-t border-portfolio-line/80 bg-portfolio-panel-soft/50">
+    <footer className="relative z-10 w-full border-t border-portfolio-line/80 bg-portfolio-panel-soft/50">
       <PageContainer className="flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="text-sm font-medium text-portfolio-text">
