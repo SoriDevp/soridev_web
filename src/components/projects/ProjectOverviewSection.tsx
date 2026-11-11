@@ -1,6 +1,8 @@
 import type { PortfolioProject } from "@/lib/projects";
 import { DetailList } from "@/components/ui/DetailList";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { EmaLiveSimulator } from "@/components/projects/EmaLiveSimulator";
+import { ProjectArchitectureFlow } from "@/components/projects/ProjectArchitectureFlow";
 import { SpecTable } from "@/components/projects/SpecTable";
 
 interface ProjectOverviewSectionProps {
@@ -11,6 +13,7 @@ interface ProjectOverviewSectionProps {
 export function ProjectOverviewSection({ project }: ProjectOverviewSectionProps) {
   const hasCapabilities = (project.capabilities?.length ?? 0) > 0;
   const hasLimits = (project.limits?.length ?? 0) > 0;
+  const hasArchitectureFlow = (project.architectureFlow?.length ?? 0) > 0;
 
   return (
     <section
@@ -42,6 +45,15 @@ export function ProjectOverviewSection({ project }: ProjectOverviewSectionProps)
               </p>
             </div>
           </div>
+
+          {hasArchitectureFlow && project.architectureFlow ? (
+            <ProjectArchitectureFlow
+              nodes={project.architectureFlow}
+              projectTitle={project.title}
+            />
+          ) : null}
+
+          {project.id === "ema" ? <EmaLiveSimulator /> : null}
 
           {hasCapabilities || hasLimits ? (
             <div className="mt-8 grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">

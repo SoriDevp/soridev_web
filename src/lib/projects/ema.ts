@@ -40,6 +40,52 @@ export const emaProject: PortfolioProject = {
     { label: "Batería nodo (0–100 %)", value: "3,50 V – 4,20 V" },
     { label: "Intervalo de sueño del nodo", value: "15 / 30 / 60 min" },
   ],
+  architectureFlow: [
+    {
+      id: "flow-node",
+      title: "EMA Node (PCB V2)",
+      layer: "Sensor RF",
+      summary:
+        "Mide humedad de suelo y batería con reposo profundo (deep sleep) y transmite su trama en la ventana TDMA asignada.",
+      protocolToNext: "Radiofrecuencia nRF24 (TDMA)",
+      targetComponentId: "ema-node",
+    },
+    {
+      id: "flow-central",
+      title: "EMA Central (ESP32)",
+      layer: "Controlador Edge",
+      summary:
+        "Agrega lecturas RF y clima local, decide el riego autónomo en el borde y encola telemetría ante cortes de red.",
+      protocolToNext: "MQTT TLS / HTTP AP local",
+      targetComponentId: "ema-central",
+    },
+    {
+      id: "flow-instalador",
+      title: "EMA Instalador",
+      layer: "App Campo",
+      summary:
+        "Se conecta en local al AP del nodo o central para calibrar sondas, diagnosticar relés y aprovisionar credenciales.",
+      protocolToNext: "Sincronización inicial",
+      targetComponentId: "ema-instalador",
+    },
+    {
+      id: "flow-worker",
+      title: "EMA Worker",
+      layer: "Ingesta y Reglas",
+      summary:
+        "Consume el broker MQTT y webhooks LoRaWAN (TTN), normaliza lecturas, persiste en base de datos y dispara riegos horarios.",
+      protocolToNext: "REST + MQTT WSS",
+      targetComponentId: "ema-worker",
+    },
+    {
+      id: "flow-cloud",
+      title: "EMA Cloud",
+      layer: "PWA Operador",
+      summary:
+        "Panel web y móvil en tiempo real para supervisar humedad, accionar válvulas, gestionar el cuaderno de campo y ver mapas.",
+      targetComponentId: "ema-cloud",
+    },
+  ],
   links: [
     {
       label: "Código en GitHub",
