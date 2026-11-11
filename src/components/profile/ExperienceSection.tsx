@@ -1,5 +1,6 @@
 import { PageContainer } from "@/components/layout/PageContainer";
-import { aboutExperience } from "@/lib/about";
+import { SectionQuote } from "@/components/ui/SectionQuote";
+import { aboutExperience, aboutExperienceQuote } from "@/lib/about";
 
 interface ExperienceSectionProps {
   readonly headingLevel?: "h2" | "h3";
@@ -21,9 +22,7 @@ export function ExperienceSection({ headingLevel = "h2" }: ExperienceSectionProp
           <HeadingTag className="text-[clamp(1.6rem,1.2rem+1.3vw,2.25rem)] font-semibold tracking-tight text-portfolio-text">
             Experiencia profesional
           </HeadingTag>
-          <p className="mt-2 max-w-[68ch] text-base leading-relaxed text-portfolio-muted">
-            Recorrido entre instalaciones energéticas, iniciativa tecnológica y desarrollo de software.
-          </p>
+          <SectionQuote quote={aboutExperienceQuote} />
         </div>
 
         <ol className="relative space-y-6 pl-6 before:absolute before:top-3 before:bottom-3 before:left-[9px] before:w-px before:bg-gradient-to-b before:from-portfolio-green/65 before:via-portfolio-accent/45 before:to-portfolio-line/60 before:content-[''] sm:pl-8 sm:before:left-[11px]">

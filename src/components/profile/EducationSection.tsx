@@ -1,5 +1,6 @@
 import { PageContainer } from "@/components/layout/PageContainer";
-import { aboutCourses, aboutEducation } from "@/lib/about";
+import { SectionQuote } from "@/components/ui/SectionQuote";
+import { aboutCourses, aboutEducation, aboutEducationQuote } from "@/lib/about";
 
 interface EducationSectionProps {
   readonly headingLevel?: "h2" | "h3";
@@ -21,9 +22,7 @@ export function EducationSection({ headingLevel = "h2" }: EducationSectionProps)
           <HeadingTag className="text-[clamp(1.6rem,1.2rem+1.3vw,2.25rem)] font-semibold tracking-tight text-portfolio-text">
             Formación
           </HeadingTag>
-          <p className="mt-2 max-w-[68ch] text-base leading-relaxed text-portfolio-muted">
-            Trayectoria académica que une desarrollo de software, energías renovables y electrónica.
-          </p>
+          <SectionQuote quote={aboutEducationQuote} />
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">

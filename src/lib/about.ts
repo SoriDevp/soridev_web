@@ -23,6 +23,10 @@ export interface PhilosophyPillar {
   description: string;
 }
 
+/** Cita principal que abre el bloque «Mi filosofía de trabajo». */
+export const aboutPhilosophyQuote =
+  "No finjo saberlo todo: pregunto lo necesario, estudio lo que falta y respondo con trabajo que se pueda comprobar.";
+
 /** Bloque «Mi filosofía de trabajo». */
 export const aboutPhilosophy: PhilosophyPillar[] = [
   {
@@ -70,6 +74,10 @@ export interface ExperienceEntry {
   readonly highlights?: readonly string[];
   readonly current?: boolean;
 }
+
+/** Cita de apertura del bloque «Experiencia profesional». */
+export const aboutExperienceQuote =
+  "Cada etapa me enseñó lo mismo con herramientas distintas: escuchar al equipo, asumir responsabilidad y dejar las cosas funcionando.";
 
 /** Experiencia profesional y prácticas. */
 export const aboutExperience: readonly ExperienceEntry[] = [
@@ -121,6 +129,10 @@ export const aboutExperience: readonly ExperienceEntry[] = [
     ],
   },
 ];
+
+/** Cita de apertura del bloque «Formación». */
+export const aboutEducationQuote =
+  "La mejor formación es la que enseña a pensar por uno mismo y a no quedarse quieto cuando aparece algo nuevo.";
 
 /** Formación reglada oficial. */
 export const aboutEducation: readonly EducationEntry[] = [
@@ -178,29 +190,38 @@ export const aboutCtas = {
   },
 } as const;
 
+/** Cita de apertura del bloque «Stack y herramientas principales». */
+export const aboutStackQuote =
+  "Aquí está lo que ya he usado en proyectos reales; si tu equipo trabaja con otra herramienta, tengo base para ponerme al día rápido.";
+
+/** Grupo temático de tecnologías mostradas en «Sobre mí». */
+export interface TechStackGroup {
+  readonly label: string;
+  readonly tags: readonly string[];
+}
+
 /**
- * Stack tecnológico principal mostrado en «Sobre mí».
+ * Stack tecnológico principal mostrado en «Sobre mí», agrupado para evitar listas planas extensas.
  * Solo incluir etiquetas con icono en `tech-icons.ts` o añadir el SVG a `O:\Soriyama.dev\Icons`.
  */
-export const aboutTechStack = [
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Node.js",
-  "NestJS",
-  "Prisma",
-  "PostgreSQL",
-  "Java",
-  "SQL",
-  "C++",
-  "Docker",
-  "Android",
-  "Capacitor",
-  "Tailwind CSS",
-  "Linux",
-  "JavaScript",
-  "HTML",
-  "CSS",
-  "Git",
-  "GitHub",
-] as const;
+export const aboutTechStackGroups: readonly TechStackGroup[] = [
+  {
+    label: "Uso en proyectos",
+    tags: [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Capacitor",
+      "Android",
+      "Tailwind CSS",
+    ],
+  },
+  {
+    label: "Base y entorno",
+    tags: ["Java", "C++", "Docker", "Linux", "Git"],
+  },
+];
