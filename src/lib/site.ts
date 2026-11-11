@@ -7,7 +7,7 @@ export const siteConfig = {
     "Portfolio de Esteban Calo: desarrollo de aplicaciones web, móviles y APIs con TypeScript, React, Next.js y Node.js, respaldado por experiencia previa en sistemas técnicos, industria y energía.",
   domain: "soridev.com",
   contactEmail: "contacto@soridev.com",
-  logo: "/dibujo_soridev.svg",
+  logo: "/dibujo_soridev_1.svg",
   icon: "/favicon.ico",
   links: {
     github: "https://github.com/SoriDevp",
