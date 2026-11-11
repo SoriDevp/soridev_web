@@ -88,8 +88,8 @@ export const aboutExperience: readonly ExperienceEntry[] = [
     summary:
       "Prácticas en empresa especializada en el desarrollo de software y soluciones digitales para gestorías administrativas.",
     highlights: [
-      "Desarrollo de aplicaciones y soluciones digitales orientadas a gestión administrativa",
-      "Trabajo práctico con backend, frontend, bases de datos y APIs",
+      "Desarrollo de una aplicación de gestión de incidencias con backend en Java / Spring y frontend en React",
+      "Trabajo práctico con APIs, bases de datos relacionales y soluciones digitales orientadas a gestión administrativa",
     ],
     current: true,
   },
@@ -208,20 +208,20 @@ export const aboutTechStackGroups: readonly TechStackGroup[] = [
   {
     label: "Uso en proyectos",
     tags: [
-      "TypeScript",
+      "Java",
+      "Spring",
       "React",
+      "TypeScript",
       "Next.js",
+      "Tailwind CSS",
       "Node.js",
       "NestJS",
-      "Prisma",
-      "PostgreSQL",
-      "Capacitor",
+      "SQL",
       "Android",
-      "Tailwind CSS",
     ],
   },
   {
     label: "Base y entorno",
-    tags: ["Java", "C++", "Docker", "Linux", "Git"],
+    tags: ["C++", "Docker", "Linux", "Git"],
   },
 ];

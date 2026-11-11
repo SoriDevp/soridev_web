@@ -7,7 +7,7 @@ Registro de sesiones. Entrada máxima: diez líneas. Se conservan detalladas las
 * **Decisiones:**
   * Posicionamiento generalista en `aboutHeadline` (*«Desarrollador de Software Multiplataforma y Web»*), `siteConfig`, `HomeHero`, `SiteFooter` y `/contacto`, dejando la base en energía e industria como valor añadido.
   * Componente compartido `SectionQuote` aplicado en «Mi filosofía de trabajo», «Experiencia profesional», «Formación» y «Stack y herramientas principales».
-  * Depuración del stack de 20 etiquetas planas a `aboutTechStackGroups` (`Uso en proyectos` y `Base y entorno`) para evitar ruido visual.
+  * Depuración del stack de 20 etiquetas planas a `aboutTechStackGroups` (`Uso en proyectos` con `Java`, `Spring`, `React`, `SQL` y `Base y entorno`), registro de `Spring.svg` en `tech-icons.ts` y detalle de la app de incidencias en `SIGA98`.
 * **Pendiente:** ejecutar `npx tsc --noEmit`, `npm run lint` y `npm run build`, y confirmar commit/push en `feat/posicionamiento-inicio`.
 
 ## [2026-11-11] — Rama `feature/interactive-improvements`: fichas técnicas, circuito de inicio y animaciones UX

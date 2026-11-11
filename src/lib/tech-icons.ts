@@ -39,6 +39,8 @@ export const TECH_ICON_MAP: Record<string, string> = {
   "nest.js": "Nest.js.svg",
   capacitor: "Capacitor.svg",
   java: "java.png",
+  spring: "Spring.svg",
+  "spring boot": "Spring.svg",
   laravel: "laravel.svg",
   vite: "vitejs.svg",
   angular: "angular.svg",
