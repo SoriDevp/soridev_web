@@ -110,15 +110,15 @@ export default function ContactPage() {
                   </div>
 
                   <h2 className="mt-4 text-lg font-semibold tracking-tight text-portfolio-text">
-                    Interés profesional y privacidad
+                    Interés profesional
                   </h2>
 
                   <p className="mt-2 text-sm font-medium leading-relaxed text-portfolio-text">
-                    Busco aportar valor real en un equipo técnico donde conectar desarrollo de software y sistemas físicos.
+                    Busco aportar valor real en un equipo técnico donde conectar mi experiencia en el sector energético con el desarrollo de software.
                   </p>
 
                   <p className="mt-2 text-sm leading-relaxed text-portfolio-muted">
-                    Abierto a entrevistas y oportunidades en desarrollo backend, frontend o fullstack, telemetría energética e integración de dispositivos conectados.
+                    Abierto a entrevistas y oportunidades en desarrollo backend, frontend o fullstack.
                   </p>
                 </div>
               </aside>

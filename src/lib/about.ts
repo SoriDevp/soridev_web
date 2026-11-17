@@ -7,13 +7,13 @@ export const aboutName = "Esteban Calo";
 
 /** Párrafo de bienvenida en el hero de portada, separado de los metadatos SEO. */
 export const aboutHeroIntro =
-  "Hola, soy Esteban. En este espacio muestro cómo construyo aplicaciones web, móviles y APIs —con Java, Spring, React y TypeScript—, sumando la disciplina técnica de mi etapa en industria y energía.";
+  "Hola, soy Esteban. En este espacio muestro cómo construyo aplicaciones web, móviles y APIs con Java, Spring, React y TypeScript, sumando la disciplina técnica de mi etapa en industria y energía.";
 
 /** Párrafos de la narrativa profesional (perfil personal sin detalle de proyectos). */
 export const aboutParagraphs = [
-  "Soy Esteban Calo, estudiante de 2º de Desarrollo de Aplicaciones Multiplataforma (DAM) en el I.E.S. Chan do Monte, con formación previa en electricidad, electrónica y energías renovables. Combino el desarrollo de software con experiencia real en diagnóstico técnico, mantenimiento y procesos operativos.",
+  "Soy Esteban Calo, estudiante de 2º de Desarrollo de Aplicaciones Multiplataforma (DAM) en el I.E.S. Chan do Monte, con formación previa en electricidad, electrónica y energías renovables. Combino el desarrollo de software con experiencia real en diagnóstico técnico, mantenimiento y procesos operativos en el sector energético.",
   "Actualmente realizo prácticas de desarrollo en SIGA98, participando en aplicaciones y soluciones digitales orientadas a gestión administrativa con frontend, backend, bases de datos y APIs.",
-  "Trabajo en el desarrollo completo de aplicaciones —interfaces web y móviles, APIs, modelado de datos y automatización de procesos— y aporto una ventaja adicional cuando el proyecto requiere integrarse con dispositivos, telemetría o entornos industriales y energéticos.",
+  "Trabajo en el desarrollo completo de aplicaciones interfaces web y móviles, APIs, modelado de datos y automatización de procesos y aporto una ventaja adicional cuando el proyecto requiere integrarse con dispositivos, telemetría o entornos industriales y energéticos.",
   "Busco seguir creciendo en equipos de producto o ingeniería donde pueda aportar código mantenible, criterio de diagnóstico y capacidad para aprender con rapidez nuevas herramientas.",
 ];
 
@@ -100,12 +100,12 @@ export const aboutExperience: readonly ExperienceEntry[] = [
   {
     role: "Supervisor eléctrico",
     company: "Norvento",
-    period: "2021 – 2025",
+    period: "2020 – 2025",
     summary:
-      "Equipo técnico en instalaciones de energías renovables realizando supervisión, mantenimiento preventivo y diagnóstico de anomalías eléctricas bajo estándares de seguridad.",
+      "Equipo técnico en instalaciones de energía fotovoltaica realizando supervisión, mantenimiento preventivo y correctivo.",
     highlights: [
       "Aislamiento sistemático de incidencias en campo e infraestructura de planta",
-      "Aplicación autónoma de lógica de programación para optimizar procedimientos técnicos",
+      "Optimización de procedimientos técnicos mediante protocolos de actuación",
     ],
   },
   {
@@ -128,7 +128,7 @@ export const aboutExperience: readonly ExperienceEntry[] = [
     summary:
       "Construcción de huertos solares fotovoltaicos en proyectos internacionales por Europa, Norte de África y Latinoamérica (Italia, Alemania, Marruecos, Chile y México).",
     highlights: [
-      "Despliegues en campo en plantas fotovoltaicas con equipos y normativas internacionales",
+      "Montaje electromecánico de seguidores solares, cableado, inversores y cuadros eléctricos",
       "Experiencia directa en instalaciones solares, cuadros y aparamenta eléctrica",
     ],
   },

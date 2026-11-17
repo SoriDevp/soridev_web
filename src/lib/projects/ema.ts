@@ -172,7 +172,7 @@ export const emaProject: PortfolioProject = {
       url: "https://ema.soridev.com",
       logo: "/projects/ema/logo.webp",
       screenshots: [],
-      tags: ["Next.js", "MQTT WSS", "PocketBase", "PWA", "Leaflet"],
+      tags: ["Next.js", "MQTT WSS", "PocketBase", "PWA"],
       status: "beta",
       highlights: [
         "Inicio con estado de centrales, riego y clima local.",

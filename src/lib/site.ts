@@ -4,7 +4,7 @@ export const siteConfig = {
   name: "SoriDev",
   title: "SoriDev — Esteban Calo | Desarrollador de Software",
   description:
-    "Portfolio de Esteban Calo: desarrollo de aplicaciones web, móviles y APIs con Java, Spring, React, TypeScript y Node.js, respaldado por experiencia previa en sistemas técnicos e industria.",
+    "Portfolio de Esteban Calo: desarrollo de aplicaciones web, móviles y APIs con Java, Spring, React, TypeScript y Node.js, respaldado por experiencia previa en sistemas energéticos y generación de energía.",
   domain: "soridev.com",
   contactEmail: "contacto@soridev.com",
   logo: "/dibujo_soridev_1.svg",

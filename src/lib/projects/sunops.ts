@@ -8,7 +8,7 @@ export const sunopsProject: PortfolioProject = {
   title: "SunOps",
   subtitle: "Operaciones y mantenimiento técnico fotovoltaico",
   description:
-    "Plataforma multiplataforma para instaladores y empresas de mantenimiento solar (O&M). Digitaliza intervenciones preventivas y correctivas desde el trabajo en campo offline hasta la emisión de informes PDF certificados con verificación QR.",
+    "Solución multiplataforma para instaladores y empresas de mantenimiento solar (O&M). Digitaliza intervenciones preventivas y correctivas desde el trabajo en campo offline hasta la emisión de informes PDF con huella digital.",
   logo: "/projects/sunops/logo.webp",
   coverImage: "/projects/sunops/logo.webp",
   category: "Web y Apps",
@@ -28,7 +28,7 @@ export const sunopsProject: PortfolioProject = {
   problem:
     "En el mantenimiento técnico fotovoltaico (O&M), los partes en papel, las mediciones eléctricas dispersas y la pérdida de fotografías complican la trazabilidad. Además, muchas cubiertas e instalaciones rurales carecen de cobertura móvil estable durante la inspección.",
   solution:
-    "SunOps unifica el flujo en un monorepo modular con validación compartida de extremo a extremo: una web administrativa desde la que la empresa da de alta clientes e instalaciones, programa las intervenciones y emite los informes; una app móvil offline-first para el técnico en campo; un backend REST con motor PDF y sellado QR; y un portal público para verificar la autenticidad de cada certificado.",
+    "SunOps unifica el flujo en una solución con validación compartida de extremo a extremo: una web administrativa desde la que la empresa da de alta clientes e instalaciones, programa las intervenciones y emite los informes, una app móvil offline-first para el técnico en campo, un backend REST con motor PDF y sellado QR y un portal público para verificar la autenticidad de los informes.",
   capabilities: [
     "Panel web administrativo para gestión de clientes, alta de instalaciones, planificación de órdenes y emisión de informes",
     "App móvil offline-first diseñada para operar en cubiertas e instalaciones sin cobertura",
@@ -149,7 +149,7 @@ export const sunopsProject: PortfolioProject = {
       description:
         "Servicio central que gestiona instalaciones, clientes, catálogo de equipos, recepción de partes sincronizados y emisión de certificados técnicos. Incorpora un motor de composición de documentos PDF con código QR de verificación.",
       logo: "/projects/sunops/logo.webp",
-      tags: ["NestJS", "TypeScript", "Prisma", "PostgreSQL", "PDF", "REST API"],
+      tags: ["NestJS", "TypeScript", "Prisma", "PostgreSQL", "REST API"],
       status: "development",
       responsibilities: [
         "Expone endpoints REST protegidos para sincronizar partes e inventario desde la app móvil.",
